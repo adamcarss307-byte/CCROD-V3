@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CCROD - كلشي في بلاصة وحدة</title>
+<title>CCROD V8 - PDG كيتحكم في كلشي</title>
 <style>
 *{box-sizing:border-box;font-family:Arial,sans-serif}
 body{margin:0;background:#0a0a0a;color:#fff;padding:10px;padding-bottom:100px}
 .top{background:#facc15;color:#000;padding:14px;border-radius:14px;text-align:center}
 .top h1{margin:0;font-size:28px;letter-spacing:3px}
 .card{background:#1a1a1a;border:1px solid #333;border-radius:16px;padding:14px;margin:10px 0}
-.card.yellow{border:2px solid #facc15}
+.card.yellow{border:2px solid #facc15} .card.gold{border:2px solid #facc15;background:#1a1a1a}
 input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #444;background:#111;color:#fff;margin:6px 0}
 button{padding:12px;border:none;border-radius:10px;background:#facc15;color:#000;font-weight:bold;cursor:pointer;width:100%;margin:4px 0}
 button.dark{background:#333;color:#fff} button.red{background:#ef4444;color:#fff} button.green{background:#22c55e} button.blue{background:#3b82f6;color:#fff}
@@ -18,12 +18,13 @@ button.dark{background:#333;color:#fff} button.red{background:#ef4444;color:#fff
 .stat{flex:1;background:#111;border:1px solid #333;border-radius:12px;padding:12px;text-align:center}
 .stat b{font-size:22px;display:block;color:#facc15}
 .item{background:#111;padding:11px;border-radius:12px;margin:7px 0;border:1px solid #333}
-.item.late{border-color:#ef4444;background:#2a0a0a} .item.ok{border-color:#22c55e}
 .bottom{position:fixed;bottom:0;left:0;right:0;background:#111;display:flex;padding:8px;gap:4px;border-top:2px solid #facc15;z-index:99}
-.bottom button{flex:1;font-size:11px;padding:10px;background:#222;color:#fff} .bottom button.active{background:#facc15;color:#000}
+.bottom button{flex:1;font-size:11px;padding:10px;background:#222;color:#fff}
 #login{position:fixed;inset:0;background:#0a0a0a;z-index:999;padding:18px;text-align:center;overflow:auto}
 .tabBtn{flex:1;padding:11px;border-radius:11px;background:#333;text-align:center;cursor:pointer;font-weight:bold}
 .tabBtn.active{background:#facc15;color:#000}
+.switch{display:flex;justify-content:space-between;align-items:center;background:#111;padding:10px;border-radius:10px;margin:5px 0;border:1px solid #333}
+.switch input{width:50px;height:25px;accent-color:#facc15}
 .report{background:#111;border:1px dashed #facc15;padding:12px;border-radius:12px;white-space:pre-line;line-height:1.8}
 </style>
 </head>
@@ -34,52 +35,45 @@ button.dark{background:#333;color:#fff} button.red{background:#ef4444;color:#fff
 <div style="background:#1a1a1a;padding:16px;border-radius:16px;margin-top:12px;text-align:right">
 <div style="display:flex;gap:8px;margin-bottom:10px"><div class="tabBtn active" id="tabL" onclick="sw('l')">دخول</div><div class="tabBtn" id="tabR" onclick="sw('r')">حساب جديد</div></div>
 <div id="fL"><input id="lEmail" type="email" placeholder="Gmail"><input id="lPass" type="password" placeholder="كلمة السر"><button onclick="login()">دخول 🚀</button></div>
-<div id="fR" style="display:none"><input id="rName" placeholder="الاسم الكامل"><input id="rEmail" type="email" placeholder="Gmail"><input id="rPhone" placeholder="الهاتف"><input id="rCin" placeholder="CIN"><select id="rCompany"><option>شركة أمن</option><option>شركة تقنية</option><option>شركة خدمات</option><option>شركة بناء</option></select>
-<select id="rRole"><option value="PDG">👑 المدير العام</option><option value="Comptable">💰 المسؤول المالي</option><option value="Commercial">📞 المسؤول التجاري</option><option value="RH">👩‍💼 موارد بشرية</option><option value="Superviseur">🧑‍💼 مسؤول العمليات</option><option value="Agent">👷 خدام الميدان</option><option value="Technicien">🔧 تقني</option><option value="Secretaire">📋 سكرتيرة</option></select>
-<input id="rPass" type="password" placeholder="كلمة السر"><button onclick="reg()">إنشاء حساب</button></div>
+<div id="fR" style="display:none"><input id="rName" placeholder="الاسم الكامل"><input id="rEmail" type="email" placeholder="Gmail"><input id="rPhone" placeholder="الهاتف"><input id="rCin" placeholder="CIN"><input id="rPass" type="password" placeholder="كلمة السر"><select id="rRole"><option value="PDG">👑 المدير العام</option><option value="Comptable">💰 المسؤول المالي</option><option value="Commercial">📞 المسؤول التجاري</option><option value="RH">👩‍💼 RH</option><option value="Superviseur">🧑‍💼 مسؤول العمليات</option><option value="Agent">👷 خدام الميدان</option><option value="Technicien">🔧 تقني</option><option value="Secretaire">📋 سكرتيرة</option></select><button onclick="reg()">إنشاء حساب</button></div>
 </div></div>
 
 <div class="top"><h1>CCROD</h1><p>كلشي في بلاصة وحدة</p><small id="userLine"></small></div>
 
 <!-- خدمتي -->
-<div class="card yellow" id="myWorkCard">
-<div style="display:flex;justify-content:space-between;align-items:center"><b>✅ خدمتي</b><button class="dark" style="width:auto;padding:8px 12px" onclick="logout()">خروج 🚪</button></div>
-<div id="myWorkList" style="margin-top:10px"></div>
+<div class="card yellow"><div style="display:flex;justify-content:space-between"><b>✅ خدمتي</b><button class="dark" style="width:auto;padding:8px 12px" onclick="logout()">خروج 🚪</button></div><div id="myWorkList" style="margin-top:10px"></div></div>
+
+<!-- Dashboard PDG -->
+<div class="card yellow" id="dashCard"><b>📊 لوحة القرار</b><div class="row" style="margin-top:10px"><div class="stat"><b id="sClients">0</b><small>الكليان</small></div><div class="stat"><b id="sCash">0</b><small>المدخول</small></div><div class="stat"><b id="sWorkers">0</b><small>الخدامة</small></div></div><div class="row" style="margin-top:8px"><div class="stat"><b id="sOps">0</b><small>العمليات</small></div><div class="stat"><b id="sProfit">0</b><small>الربح</small></div></div></div>
+
+<!-- ⚙️ تحكم PDG - ينقص و يزيد -->
+<div class="card gold" id="controlCard" style="display:none">
+<b>⚙️ تحكم صاحب الشركة - نقص و زيد اللي بغيتي</b>
+<p style="color:#aaa;font-size:13px">هنا كتتحكم في كلشي - وري و خبي أي صفحة على أي دور</p>
+<label>ختار الدور باش تبدل ليه الصلاحيات:</label>
+<select id="ctrlRole" onchange="renderControl()"><option value="Comptable">💰 Comptable</option><option value="Commercial">📞 Commercial</option><option value="RH">👩‍💼 RH</option><option value="Superviseur">🧑‍💼 Superviseur</option><option value="Technicien">🔧 Technicien</option><option value="Agent">👷 Agent</option><option value="Secretaire">📋 Secrétaire</option></select>
+<div id="controlList"></div>
+<hr>
+<b>➕ زيد دور جديد:</b><input id="newRoleName" placeholder="اسم الدور الجديد - مثلا: مسؤول المخزن"><button class="blue" onclick="addRole()">زيد دور ➕</button>
+<div id="rolesList"></div>
+<hr>
+<b>⚙️ إعدادات الشركة:</b><input id="companyName" placeholder="اسم الشركة"><input id="companyPhone" placeholder="هاتف الشركة"><button class="green" onclick="saveCompany()">حفظ إعدادات الشركة 💾</button>
 </div>
 
-<!-- Dashboard - غي PDG -->
-<div class="card yellow" id="dashCard">
-<b>📊 لوحة القرار</b>
-<div class="row" style="margin-top:10px"><div class="stat"><b id="sClients">0</b><small>الكليان</small></div><div class="stat"><b id="sCash">0</b><small>المدخول</small></div><div class="stat"><b id="sWorkers">0</b><small>الخدامة</small></div></div>
-<div class="row" style="margin-top:8px"><div class="stat"><b id="sOps">0</b><small>العمليات</small></div><div class="stat"><b id="sProfit">0</b><small>الربح</small></div></div>
-<div class="row" style="margin-top:8px"><div class="stat"><b id="sIn">0</b><small>فلوس دخلات</small></div><div class="stat"><b id="sOut">0</b><small>فلوس خرجات</small></div></div>
-<p id="pdgAlert" style="background:#2a0a0a;border:1px solid #ef4444;padding:10px;border-radius:10px;display:none"></p>
-</div>
+<div id="navBtns"><div class="row"><button id="btn-clients" onclick="showPage('clients')">الكليان</button><button id="btn-cash" onclick="showPage('cash')">الفلوس</button><button id="btn-res" onclick="showPage('res')">الخدامة</button></div><div class="row"><button id="btn-ops" onclick="showPage('ops')">العمليات</button><button id="btn-decision" onclick="showPage('decision')">القرار</button><button id="btn-control" class="blue" onclick="showPage('control')">⚙️ تحكم</button></div></div>
 
-<div id="navBtns">
-<div class="row"><button id="btn-clients" onclick="showPage('clients')">الكليان</button><button id="btn-cash" onclick="showPage('cash')">الفلوس</button><button id="btn-res" onclick="showPage('res')">الخدامة</button></div>
-<div class="row"><button id="btn-ops" onclick="showPage('ops')">العمليات</button><button id="btn-decision" onclick="showPage('decision')">القرار</button><button id="btn-problems" class="blue" onclick="showPage('problems')">المشاكل</button></div>
-</div>
+<div id="p-clients" class="card"><b>👥 الكليان</b><input id="cName" placeholder="اسم الكليان"><input id="cPhone" placeholder="تيليفون"><input id="cService" placeholder="الخدمة"><input id="cPrice" type="number" placeholder="الثمن"><label>نهاية العقد:</label><input id="cEnd" type="date"><select id="cStatus"><option>🟢 غادي مزيان</option><option>🟡 متأخر شوية</option><option>🔴 متأخر بزاف</option></select><button onclick="addClient()">زيد كليان ➕</button><div id="clientsList"></div></div>
+<div id="p-cash" class="card" style="display:none"><b>💰 الفلوس</b><div style="text-align:center"><b>الربح:</b><h2 id="profitShow">0</h2></div><select id="cashType"><option value="in">⬆️ مدخول</option><option value="out">⬇️ مصروف</option></select><input id="cashDesc" placeholder="علاش؟"><input id="cashAmount" type="number" placeholder="شحال؟"><button onclick="addCash()">سجل 💰</button><div id="cashList"></div><hr><b>🧾 فكتورات</b><input id="invClient" placeholder="كليان"><input id="invAmount" type="number" placeholder="مبلغ"><button class="blue" onclick="addInvoice()">زيد فاكتورة</button><div id="invList"></div></div>
+<div id="p-res" class="card" style="display:none"><b>👥 الخدامة</b><input id="wName" placeholder="اسم الخدام"><select id="wRole"><option>🔧 تقني</option><option>👷 عامل</option><option>🧑‍💼 مسؤول</option><option>👩‍💼 RH</option></select><input id="wPlace" placeholder="البلاصة"><input id="wSalary" type="number" placeholder="الصالير"><select id="wPresence"><option>✅ حاضر</option><option>❌ غائب</option><option>🏖️ كونجي</option><option>🤒 مريض</option></select><button onclick="addWorker()">زيد خدام ➕</button><div id="workersList"></div><hr><b>📦 سطوك</b><input id="stockName" placeholder="السلعة"><select id="stockQty"><option>✅ كاينة</option><option>⚠️ قربات تسالي</option><option>❌ ما كايناش</option></select><button class="dark" onclick="addStock()">سجل سطوك</button><div id="stockList"></div></div>
+<div id="p-ops" class="card" style="display:none"><b>🛠️ العمليات</b><input id="oTitle" placeholder="العملية"><select id="oWorker"></select><select id="oStatus"><option>🟢 مزيانة</option><option>🟡 مشكل صغير</option><option>🔴 مشكل كبير</option></select><textarea id="oReport" placeholder="تقرير"></textarea><button onclick="addOp()">سجل عملية</button><div id="opsList"></div></div>
+<div id="p-decision" class="card" style="display:none"><b>👑 القرار</b><div id="dailyReport" class="report"></div><button class="green" onclick="sendWhatsApp()">📤 واتساب</button></div>
+<div id="p-control" class="card" style="display:none"><b>⚙️ تحكم</b><p>هاد الصفحة غي لـ PDG - شوف الفوق</p><button onclick="document.getElementById('controlCard').scrollIntoView()">دخل للتحكم ⚙️</button></div>
 
-<div id="p-clients" class="card"><b>👥 الكليان</b><input id="cName" placeholder="اسم الكليان"><input id="cPhone" placeholder="تيليفون"><input id="cService" placeholder="الخدمة"><input id="cPrice" type="number" placeholder="الثمن"><label>بداية العقد:</label><input id="cStart" type="date"><label>نهاية العقد:</label><input id="cEnd" type="date"><select id="cStatus"><option>🟢 غادي مزيان</option><option>🟡 متأخر شوية</option><option>🔴 متأخر بزاف</option><option>✅ سالا</option></select><button onclick="addClient()">زيد كليان ➕</button><div id="clientsList"></div></div>
+<div class="card" id="techCard" style="display:none;border:2px solid #ef4444"><b>🔧 طوارئ</b><div class="row"><button class="red" onclick="techAlert('⛽ تسلا الغازوال')">⛽ غازوال</button><button class="red" onclick="techAlert('💳 تسلات روشارج جواز')">💳 جواز</button></div><div class="row"><button class="red" onclick="techAlert('🚗 عطب في السيارة')">🚗 عطب</button><button class="red" onclick="techAlert('🤒 مريض')">🤒 مريض</button></div><input id="techReason" placeholder="تفسير - علاش ما سلاتش؟"><button class="orange" onclick="techAlert('⚠️ ما سلاتش: '+document.getElementById('techReason').value)">⚠️ ما سلاتش - تفسير</button><button class="blue" onclick="shareWork()">📤 برطاجي خدمتي</button></div>
 
-<div id="p-cash" class="card" style="display:none"><b>💰 الفلوس</b><div style="background:#111;padding:12px;border-radius:10px;text-align:center"><b>الربح = المدخول - المصروف</b><h2 id="profitShow">0</h2></div><select id="cashType"><option value="in">⬆️ مدخول</option><option value="out">⬇️ مصروف</option></select><input id="cashDesc" placeholder="علاش؟"><input id="cashAmount" type="number" placeholder="شحال؟"><button onclick="addCash()">سجل 💰</button><div id="cashList"></div><hr><b>🧾 الفكتورات</b><input id="invClient" placeholder="كليان الفاكتورة"><input id="invAmount" type="number" placeholder="مبلغ الفاكتورة"><button class="blue" onclick="addInvoice()">زيد فاكتورة 🧾</button><div id="invList"></div></div>
+<div class="card"><b>💬 دردشة</b><div id="chatBox" style="background:#111;padding:10px;border-radius:12px;max-height:200px;overflow:auto"></div><input id="chatInput" placeholder="كتب ميساج..."><button onclick="sendMsg()">📤 صيفط</button><button class="red" onclick="sendUrgent()">🚨 ضرورة قصوى</button></div>
 
-<div id="p-res" class="card" style="display:none"><b>👥 الخدامة</b><input id="wName" placeholder="اسم الخدام"><input id="wPhone" placeholder="تيليفون"><select id="wRole"><option>🔧 تقني</option><option>👷 عامل ميدان</option><option>🧑‍💼 مسؤول</option><option>👩‍💼 RH</option><option>📋 سكرتيرة</option><option>💰 محاسب</option></select><input id="wPlace" placeholder="البلاصة"><input id="wSalary" type="number" placeholder="الصالير"><select id="wPresence"><option>✅ حاضر</option><option>❌ غائب</option><option>🏖️ كونجي</option><option>🤒 مريض</option></select><button onclick="addWorker()">زيد خدام ➕</button><div id="workersList"></div><hr><b>📦 سطوك</b><input id="stockName" placeholder="السلعة"><select id="stockQty"><option>✅ كاينة</option><option>⚠️ قربات تسالي</option><option>❌ ما كايناش</option></select><button class="dark" onclick="addStock()">سجل سطوك 📦</button><div id="stockList"></div></div>
-
-<div id="p-ops" class="card" style="display:none"><b>🛠️ العمليات</b><input id="oTitle" placeholder="العملية"><select id="oWorker"></select><select id="oStatus"><option>🟢 مزيانة</option><option>🟡 مشكل صغير</option><option>🔴 مشكل كبير</option></select><textarea id="oReport" placeholder="تقرير"></textarea><button onclick="addOp()">سجل عملية 📋</button><div id="opsList"></div></div>
-
-<div id="p-decision" class="card" style="display:none"><b>👑 القرار</b><div id="dailyReport" class="report"></div><button class="green" onclick="sendWhatsApp()">📤 صيفط في واتساب</button></div>
-
-<div id="p-problems" class="card" style="display:none"><b>⚠️ مشاكل الشركة</b><div id="problemsList"></div></div>
-
-<!-- أزرار التقني -->
-<div class="card" id="techCard" style="display:none;border:2px solid #ef4444"><b>🔧 طوارئ</b><div class="row"><button class="red" onclick="techAlert('⛽ تسلا ليه الغازوال')">⛽ تسلا الغازوال</button><button class="red" onclick="techAlert('💳 تسلات روشارج جواز')">💳 روشارج جواز</button></div><div class="row"><button class="red" onclick="techAlert('🚗 عطب في السيارة')">🚗 عطب في السيارة</button><button class="red" onclick="techAlert('🤒 مريض - مع مبرر')">🤒 مريض</button></div><input id="techReason" placeholder="تفسير - علاش الخدمة ما سلاتش؟"><button class="orange" onclick="techAlert('⚠️ خدمة ما سلاتش: '+document.getElementById('techReason').value)">⚠️ خدمة ما سلاتش - تفسير</button><button class="blue" onclick="shareWork()">📤 برطاجي خدمتي</button><div id="techList"></div></div>
-
-<!-- دردشة -->
-<div class="card"><b>💬 دردشة</b><div id="chatBox" style="background:#111;border-radius:12px;padding:10px;max-height:200px;overflow:auto"></div><input id="chatInput" placeholder="كتب ميساج..."><button onclick="sendMsg()">📤 صيفط</button><button class="red" onclick="sendUrgent()">🚨 ضرورة قصوى</button></div>
-
-<div class="bottom"><button onclick="window.scrollTo(0,0)">🏠 خدمتي</button><button id="bCash" onclick="showPage('cash')">💰 فلوس</button><button id="bRes" onclick="showPage('res')">👥 خدامة</button><button id="bOps" onclick="showPage('ops')">🛠️ عمليات</button><button onclick="document.getElementById('chatInput').focus()">💬 دردشة</button></div>
+<div class="bottom"><button onclick="window.scrollTo(0,0)">🏠 خدمتي</button><button id="bCash" onclick="showPage('cash')">💰 فلوس</button><button id="bRes" onclick="showPage('res')">👥 خدامة</button><button id="bOps" onclick="showPage('ops')">🛠️ عمليات</button><button id="bCtrl" onclick="showPage('control')">⚙️ تحكم</button></div>
 
 <script>
 let users=JSON.parse(localStorage.getItem('ccrod_users')||'[]');
@@ -92,72 +86,64 @@ let invoices=JSON.parse(localStorage.getItem('ccrod_inv')||'[]');
 let stocks=JSON.parse(localStorage.getItem('ccrod_stock')||'[]');
 let problems=JSON.parse(localStorage.getItem('ccrod_prob')||'[]');
 let msgs=JSON.parse(localStorage.getItem('ccrod_msgs')||'[]');
-function save(){ localStorage.setItem('ccrod_users',JSON.stringify(users)); localStorage.setItem('ccrod_clients',JSON.stringify(clients)); localStorage.setItem('ccrod_cash',JSON.stringify(cash)); localStorage.setItem('ccrod_workers',JSON.stringify(workers)); localStorage.setItem('ccrod_ops',JSON.stringify(ops)); localStorage.setItem('ccrod_inv',JSON.stringify(invoices)); localStorage.setItem('ccrod_stock',JSON.stringify(stocks)); localStorage.setItem('ccrod_prob',JSON.stringify(problems)); localStorage.setItem('ccrod_msgs',JSON.stringify(msgs)); }
+// ===== صلاحيات - PDG كيبدلها =====
+let perms=JSON.parse(localStorage.getItem('ccrod_perms')||JSON.stringify({Comptable:['cash'],Commercial:['clients'],RH:['res','problems'],Superviseur:['ops','problems','clients'],Technicien:[],Agent:[],Secretaire:['clients']}));
+let customRoles=JSON.parse(localStorage.getItem('ccrod_roles')||'[]');
+let company=JSON.parse(localStorage.getItem('ccrod_company')||'{"name":"CCROD","phone":""}');
+function saveAll(){ localStorage.setItem('ccrod_users',JSON.stringify(users)); localStorage.setItem('ccrod_clients',JSON.stringify(clients)); localStorage.setItem('ccrod_cash',JSON.stringify(cash)); localStorage.setItem('ccrod_workers',JSON.stringify(workers)); localStorage.setItem('ccrod_ops',JSON.stringify(ops)); localStorage.setItem('ccrod_inv',JSON.stringify(invoices)); localStorage.setItem('ccrod_stock',JSON.stringify(stocks)); localStorage.setItem('ccrod_prob',JSON.stringify(problems)); localStorage.setItem('ccrod_msgs',JSON.stringify(msgs)); localStorage.setItem('ccrod_perms',JSON.stringify(perms)); localStorage.setItem('ccrod_roles',JSON.stringify(customRoles)); localStorage.setItem('ccrod_company',JSON.stringify(company)); }
 function isPDG(){ return user && user.role.includes('PDG'); }
-function isRH(){ return user && user.role.includes('RH'); }
-function isComptable(){ return user && user.role.includes('Comptable'); }
-function isCommercial(){ return user && user.role.includes('Commercial'); }
-function isSup(){ return user && user.role.includes('Superviseur'); }
 function isTech(){ return user && (user.role.includes('Technicien')||user.role.includes('Agent')); }
-function canSee(p){ if(isPDG()) return true; if(p==='clients') return isCommercial()||isSup()||isRH(); if(p==='cash') return isComptable(); if(p==='res') return isRH(); if(p==='ops') return isSup()||isCommercial(); if(p==='decision') return false; if(p==='problems') return isSup()||isRH(); return false; }
+function canSee(p){ if(isPDG()) return true; let roleKey=Object.keys(perms).find(k=>user.role.includes(k)); return roleKey && perms[roleKey] && perms[roleKey].includes(p); }
 function sw(t){ document.getElementById('tabL').classList.toggle('active',t==='l'); document.getElementById('tabR').classList.toggle('active',t==='r'); document.getElementById('fL').style.display=t==='l'?'block':'none'; document.getElementById('fR').style.display=t==='r'?'block':'none'; }
-function reg(){ let n=document.getElementById('rName').value.trim(); let em=document.getElementById('rEmail').value.trim().toLowerCase(); let ph=document.getElementById('rPhone').value.trim(); let cin=document.getElementById('rCin').value.trim(); let comp=document.getElementById('rCompany').value; let role=document.getElementById('rRole').value; let ps=document.getElementById('rPass').value.trim(); if(!n||!em||!cin||!ps) return alert('عمر الاسم + Gmail + CIN + كلمة السر'); if(users.find(u=>u.email===em)) return alert('Gmail مسجل'); let u={name:n,email:em,phone:ph,cin,company:comp,role,pass:ps}; if(!users.length) u.role='👑 المدير العام'; users.push(u); localStorage.setItem('ccrod_current',JSON.stringify(u)); user=u; save(); show(); }
+function reg(){ let n=document.getElementById('rName').value.trim(); let em=document.getElementById('rEmail').value.trim().toLowerCase(); let ps=document.getElementById('rPass').value.trim(); if(!n||!em||!ps) return alert('عمر الاسم + Gmail + كلمة السر'); let u={name:n,email:em,phone:document.getElementById('rPhone').value,cin:document.getElementById('rCin').value,role:document.getElementById('rRole').value,pass:ps}; if(!users.length) u.role='👑 المدير العام - PDG'; users.push(u); localStorage.setItem('ccrod_current',JSON.stringify(u)); user=u; saveAll(); show(); }
 function login(){ let em=document.getElementById('lEmail').value.trim().toLowerCase(); let ps=document.getElementById('lPass').value.trim(); let u=users.find(x=>x.email===em&&x.pass===ps); if(!u) return alert('Gmail ولا كلمة السر غالطة'); localStorage.setItem('ccrod_current',JSON.stringify(u)); user=u; show(); }
 function logout(){ localStorage.removeItem('ccrod_current'); location.reload(); }
-function show(){ if(!user) return; document.getElementById('login').style.display='none'; document.getElementById('userLine').innerText=user.name+' - '+user.role; apply(); render(); }
-function apply(){
-  document.getElementById('dashCard').style.display=isPDG()?'block':'none';
-  document.getElementById('btn-clients').style.display=canSee('clients')?'block':'none';
-  document.getElementById('btn-cash').style.display=canSee('cash')?'block':'none';
-  document.getElementById('btn-res').style.display=canSee('res')?'block':'none';
-  document.getElementById('btn-ops').style.display=canSee('ops')?'block':'none';
-  document.getElementById('btn-decision').style.display=isPDG()?'block':'none';
-  document.getElementById('btn-problems').style.display=canSee('problems')?'block':'none';
-  document.getElementById('bCash').style.display=canSee('cash')?'block':'none';
-  document.getElementById('bRes').style.display=canSee('res')?'block':'none';
-  document.getElementById('bOps').style.display=canSee('ops')?'block':'none';
-  document.getElementById('techCard').style.display=isTech()?'block':'none';
-  document.getElementById('navBtns').style.display=isTech()?'none':'block';
-  if(isTech()){ ['clients','cash','res','ops','decision','problems'].forEach(x=>document.getElementById('p-'+x).style.display='none'); }
-}
+function show(){ if(!user) return; document.getElementById('login').style.display='none'; document.getElementById('userLine').innerText=user.name+' - '+user.role+' - '+company.name; apply(); render(); renderControl(); }
+function apply(){ document.getElementById('dashCard').style.display=isPDG()?'block':'none'; document.getElementById('controlCard').style.display=isPDG()?'block':'none'; document.getElementById('btn-clients').style.display=canSee('clients')?'block':'none'; document.getElementById('btn-cash').style.display=canSee('cash')?'block':'none'; document.getElementById('btn-res').style.display=canSee('res')?'block':'none'; document.getElementById('btn-ops').style.display=canSee('ops')?'block':'none'; document.getElementById('btn-decision').style.display=isPDG()?'block':'none'; document.getElementById('btn-control').style.display=isPDG()?'block':'none'; document.getElementById('bCash').style.display=canSee('cash')?'block':'none'; document.getElementById('bRes').style.display=canSee('res')?'block':'none'; document.getElementById('bOps').style.display=canSee('ops')?'block':'none'; document.getElementById('bCtrl').style.display=isPDG()?'block':'none'; document.getElementById('techCard').style.display=isTech()?'block':'none'; document.getElementById('navBtns').style.display=isTech()?'none':'block'; }
 if(user) show();
-function showPage(p){ if(!canSee(p)) return; ['clients','cash','res','ops','decision','problems'].forEach(x=>document.getElementById('p-'+x).style.display=x===p?'block':'none'); window.scrollTo(0,300); }
-function addClient(){ let n=document.getElementById('cName').value.trim(); if(!n) return; clients.push({name:n,phone:document.getElementById('cPhone').value,service:document.getElementById('cService').value,price:parseInt(document.getElementById('cPrice').value)||0,start:document.getElementById('cStart').value,end:document.getElementById('cEnd').value,status:document.getElementById('cStatus').value,by:user.name}); save(); render(); }
-function addCash(){ let amt=parseInt(document.getElementById('cashAmount').value); if(!amt) return; cash.push({type:document.getElementById('cashType').value,desc:document.getElementById('cashDesc').value,amount:amt,by:user.name,date:new Date().toLocaleString('ar-MA')}); save(); render(); }
-function addInvoice(){ let cl=document.getElementById('invClient').value.trim(); let amt=parseInt(document.getElementById('invAmount').value); if(!cl||!amt) return; invoices.push({client:cl,amount:amt,signed:false,by:user.name,date:new Date().toLocaleString('ar-MA')}); save(); render(); }
-function signInvoice(i){ if(!isPDG()) return; invoices[i].signed=true; invoices[i].signedBy=user.name; save(); render(); }
-function addWorker(){ let n=document.getElementById('wName').value.trim(); if(!n) return; workers.push({name:n,phone:document.getElementById('wPhone').value,role:document.getElementById('wRole').value,place:document.getElementById('wPlace').value,salary:parseInt(document.getElementById('wSalary').value)||0,presence:document.getElementById('wPresence').value}); save(); render(); }
-function addStock(){ stocks.push({name:document.getElementById('stockName').value,qty:document.getElementById('stockQty').value,by:user.name}); save(); render(); }
-function addOp(){ let t=document.getElementById('oTitle').value.trim(); if(!t) return; let to=document.getElementById('oWorker').value; let toUser=users.find(u=>u.name===to.split(' - ')[0]); ops.push({title:t,worker:to,toEmail:toUser?toUser.email:'',status:document.getElementById('oStatus').value,report:document.getElementById('oReport').value,by:user.name,time:new Date().toLocaleString('ar-MA')}); save(); render(); }
-function finishMyOp(i){ ops[i].status='✅ سالا'; save(); render(); }
-function techAlert(txt){ problems.push({text:txt,by:user.name+' - '+user.role,time:new Date().toLocaleString('ar-MA'),type:'تقني'}); save(); render(); }
-function shareWork(){ let w=prompt('شنو خدمتي؟'); if(!w) return; problems.push({text:'📤 برطاجا: '+w,by:user.name+' - '+user.role,time:new Date().toLocaleString('ar-MA'),type:'برطاج'}); save(); render(); }
-function sendMsg(){ let t=document.getElementById('chatInput').value.trim(); if(!t) return; msgs.push({from:user.name+' - '+user.role,text:t,to:'المسؤول',fromEmail:user.email}); save(); render(); document.getElementById('chatInput').value=''; }
-function sendUrgent(){ let r=prompt('علاش ضرورة قصوى؟'); if(!r) return; msgs.push({from:user.name+' 🚨',text:r,to:'المدير',fromEmail:user.email}); save(); render(); }
+function showPage(p){ if(p==='control'&&!isPDG()) return; if(!canSee(p)&&p!=='control') return; ['clients','cash','res','ops','decision','control'].forEach(x=>document.getElementById('p-'+x).style.display=x===p?'block':'none'); window.scrollTo(0,300); }
+// ===== PDG - تحكم في الصلاحيات =====
+function renderControl(){
+  if(!isPDG()) return;
+  let role=document.getElementById('ctrlRole').value;
+  let pages=[['clients','👥 الكليان'],['cash','💰 الفلوس'],['res','👥 الخدامة'],['ops','🛠️ العمليات'],['problems','⚠️ المشاكل']];
+  document.getElementById('controlList').innerHTML=pages.map(([k,label])=>`<div class="switch"><span>${label}</span><input type="checkbox" ${perms[role]&&perms[role].includes(k)?'checked':''} onchange="togglePerm('${role}','${k}',this.checked)"></div>`).join('')+`<p style="color:#aaa">دابا ${role} كيشوف: ${(perms[role]||[]).join(', ')||'غي خدمتو'}</p>`;
+  document.getElementById('rolesList').innerHTML=customRoles.map((r,i)=>`<div class="item">${r} <button class="red" style="width:auto;padding:6px 10px" onclick="delRole(${i})">حيد</button></div>`).join('');
+  document.getElementById('companyName').value=company.name; document.getElementById('companyPhone').value=company.phone;
+}
+function togglePerm(role,page,on){ if(!perms[role]) perms[role]=[]; if(on){ if(!perms[role].includes(page)) perms[role].push(page); } else { perms[role]=perms[role].filter(p=>p!==page); } saveAll(); renderControl(); alert('✅ تبدلات صلاحية '+role+' - '+(on?'زدتي ليه ':'حيدتي ليه ')+page); }
+function addRole(){ let n=document.getElementById('newRoleName').value.trim(); if(!n) return; customRoles.push(n); perms[n]=[]; let opt=document.createElement('option'); opt.value=n; opt.text=n; document.getElementById('ctrlRole').appendChild(opt); saveAll(); renderControl(); document.getElementById('newRoleName').value=''; }
+function delRole(i){ let r=customRoles[i]; delete perms[r]; customRoles.splice(i,1); saveAll(); renderControl(); }
+function saveCompany(){ company={name:document.getElementById('companyName').value||'CCROD',phone:document.getElementById('companyPhone').value}; saveAll(); alert('✅ تحفظات إعدادات الشركة'); location.reload(); }
+function addClient(){ let n=document.getElementById('cName').value.trim(); if(!n) return; clients.push({name:n,phone:document.getElementById('cPhone').value,service:document.getElementById('cService').value,price:parseInt(document.getElementById('cPrice').value)||0,end:document.getElementById('cEnd').value,status:document.getElementById('cStatus').value,by:user.name}); saveAll(); render(); }
+function addCash(){ let amt=parseInt(document.getElementById('cashAmount').value); if(!amt) return; cash.push({type:document.getElementById('cashType').value,desc:document.getElementById('cashDesc').value,amount:amt,by:user.name}); saveAll(); render(); }
+function addInvoice(){ let cl=document.getElementById('invClient').value.trim(); let amt=parseInt(document.getElementById('invAmount').value); if(!cl||!amt) return; invoices.push({client:cl,amount:amt,signed:false,by:user.name}); saveAll(); render(); }
+function signInvoice(i){ if(!isPDG()) return; invoices[i].signed=true; saveAll(); render(); }
+function addWorker(){ let n=document.getElementById('wName').value.trim(); if(!n) return; workers.push({name:n,role:document.getElementById('wRole').value,place:document.getElementById('wPlace').value,salary:parseInt(document.getElementById('wSalary').value)||0,presence:document.getElementById('wPresence').value}); saveAll(); render(); }
+function addStock(){ stocks.push({name:document.getElementById('stockName').value,qty:document.getElementById('stockQty').value,by:user.name}); saveAll(); render(); }
+function addOp(){ let t=document.getElementById('oTitle').value.trim(); if(!t) return; let to=document.getElementById('oWorker').value; let toUser=users.find(u=>u.name===to.split(' - ')[0]); ops.push({title:t,worker:to,toEmail:toUser?toUser.email:'',status:document.getElementById('oStatus').value,report:document.getElementById('oReport').value,by:user.name}); saveAll(); render(); }
+function finishMyOp(i){ ops[i].status='✅ سالا'; saveAll(); render(); }
+function techAlert(txt){ problems.push({text:txt,by:user.name+' - '+user.role,time:new Date().toLocaleString('ar-MA')}); saveAll(); render(); }
+function shareWork(){ let w=prompt('شنو خدمتي؟'); if(!w) return; problems.push({text:'📤 '+w,by:user.name}); saveAll(); render(); }
+function sendMsg(){ let t=document.getElementById('chatInput').value.trim(); if(!t) return; msgs.push({from:user.name+' - '+user.role,text:t,fromEmail:user.email}); saveAll(); render(); document.getElementById('chatInput').value=''; }
+function sendUrgent(){ let r=prompt('علاش ضرورة قصوى؟'); if(!r) return; msgs.push({from:user.name+' 🚨',text:r,fromEmail:user.email}); saveAll(); render(); }
 function sendWhatsApp(){ window.open('https://wa.me/?text='+encodeURIComponent(document.getElementById('dailyReport').innerText),'_blank'); }
 function render(){
   if(!user) return;
-  let myOps = isPDG() ? ops : ops.filter(o=>o.toEmail===user.email || o.by===user.name);
-  if(isSup()) myOps = ops.filter(o=>o.by===user.name || o.toEmail===user.email);
-  document.getElementById('myWorkList').innerHTML=myOps.map(o=>`<div class="item ${o.status.includes('مشكل')?'late':'ok'}"><b>${o.title}</b> - ${o.status}<br><small>من ${o.by} - لـ ${o.worker} - ${o.report}</small><br>${o.toEmail===user.email?`<button class="green" onclick="finishMyOp(${ops.indexOf(o)})">✅ ساليتها</button>`:''}</div>`).join('')||'<p style="color:#888;text-align:center">ماكاين حتى خدمة دابا</p>';
-  if(isPDG()){
-    let inc=cash.filter(c=>c.type==='in').reduce((s,c)=>s+c.amount,0); let out=cash.filter(c=>c.type==='out').reduce((s,c)=>s+c.amount,0);
-    document.getElementById('sClients').innerText=clients.length; document.getElementById('sCash').innerText=inc+' درهم'; document.getElementById('sWorkers').innerText=workers.length; document.getElementById('sOps').innerText=ops.length; document.getElementById('sProfit').innerText=(inc-out)+' درهم'; document.getElementById('sIn').innerText=inc+' درهم'; document.getElementById('sOut').innerText=out+' درهم'; document.getElementById('profitShow').innerText=(inc-out)+' درهم';
-    document.getElementById('dailyReport').innerText=`📊 تقرير CCROD - ${new Date().toLocaleDateString('ar-MA')}\nالكليان: ${clients.length} - الخدامة: ${workers.length} - العمليات: ${ops.length}\nدخلات: ${inc} - خرجات: ${out} - الربح: ${inc-out}\nمشاكل: ${problems.length}`;
-  }
-  document.getElementById('clientsList').innerHTML=clients.map(c=>`<div class="item"><b>${c.name}</b> - ${c.service} - ${c.price} درهم<br><small>📅 ${c.start} → ${c.end} - ${c.status}</small></div>`).join('');
+  let myOps=isPDG()?ops:ops.filter(o=>o.toEmail===user.email||o.by===user.name);
+  document.getElementById('myWorkList').innerHTML=myOps.map(o=>`<div class="item"><b>${o.title}</b> - ${o.status}<br><small>${o.by} - لـ ${o.worker} - ${o.report}</small><br>${o.toEmail===user.email?`<button class="green" onclick="finishMyOp(${ops.indexOf(o)})">✅ ساليتها</button>`:''}</div>`).join('')||'<p style="color:#888;text-align:center">ماكاين حتى خدمة دابا</p>';
+  if(isPDG()){ let inc=cash.filter(c=>c.type==='in').reduce((s,c)=>s+c.amount,0); let out=cash.filter(c=>c.type==='out').reduce((s,c)=>s+c.amount,0); document.getElementById('sClients').innerText=clients.length; document.getElementById('sCash').innerText=inc; document.getElementById('sWorkers').innerText=workers.length; document.getElementById('sOps').innerText=ops.length; document.getElementById('sProfit').innerText=inc-out; document.getElementById('profitShow').innerText=inc-out; document.getElementById('dailyReport').innerText=`📊 تقرير ${company.name} - ${new Date().toLocaleDateString('ar-MA')}\nالكليان: ${clients.length} - الخدامة: ${workers.length} - العمليات: ${ops.length}\nدخلات: ${inc} - خرجات: ${out} - الربح: ${inc-out}`; }
+  document.getElementById('clientsList').innerHTML=clients.map(c=>`<div class="item"><b>${c.name}</b> - ${c.service} - ${c.price}<br><small>${c.end} - ${c.status}</small></div>`).join('');
   document.getElementById('cashList').innerHTML=cash.slice().reverse().map(c=>`<div class="item">${c.type==='in'?'⬆️':'⬇️'} ${c.amount} - ${c.desc}</div>`).join('');
   document.getElementById('invList').innerHTML=invoices.map((iv,i)=>`<div class="item"><b>🧾 ${iv.client} - ${iv.amount}</b><br>${iv.signed?'✅ مسينية':'⏳ ما تسينات'} ${iv.signed?'':`<button class="green" onclick="signInvoice(${i})">✍️ سني</button>`}</div>`).join('');
   document.getElementById('workersList').innerHTML=workers.map(w=>`<div class="item"><b>${w.name} - ${w.role}</b><br><small>${w.place} - ${w.salary} - ${w.presence}</small></div>`).join('');
   document.getElementById('stockList').innerHTML=stocks.map(s=>`<div class="item">📦 ${s.name} - ${s.qty}</div>`).join('');
   document.getElementById('oWorker').innerHTML=users.map(u=>`<option>${u.name} - ${u.role}</option>`).join('');
-  document.getElementById('opsList').innerHTML=(isPDG()||isSup()?ops:ops.filter(o=>o.toEmail===user.email)).map(o=>`<div class="item"><b>${o.title}</b> - ${o.status}<br><small>${o.worker} - ${o.report}</small></div>`).join('');
-  document.getElementById('techList').innerHTML=problems.filter(p=>p.type==='تقني').map(p=>`<div class="item">${p.text} - ${p.by}</div>`).join('');
-  document.getElementById('problemsList').innerHTML=problems.map(p=>`<div class="item">${p.text} - ${p.by} - ${p.time}</div>`).join('')||'ماكاين حتى مشكل';
+  document.getElementById('opsList').innerHTML=ops.map(o=>`<div class="item"><b>${o.title}</b> - ${o.status}</div>`).join('');
   let vis=isTech()?msgs.filter(m=>m.fromEmail===user.email):msgs;
   document.getElementById('chatBox').innerHTML=vis.map(m=>`<div style="background:#222;padding:8px;border-radius:10px;margin:5px 0"><b>${m.from}</b><br>${m.text}</div>`).join('');
 }
-render();
+render(); renderControl();
 </script>
 </body>
 </html>
