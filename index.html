@@ -3,155 +3,335 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GHITHAB - CCROD + FIND - كلشي في بلاصة وحدة</title>
+<title>GHITHAB FIND - لقا تيليفونك</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <style>
-*{box-sizing:border-box;font-family:Arial,sans-serif}
-body{margin:0;background:#0a0a0a;color:#fff;padding:10px;padding-bottom:100px}
-.top{background:#facc15;color:#000;padding:14px;border-radius:14px;text-align:center}
-.top h1{margin:0;font-size:28px;letter-spacing:2px}
-.card{background:#1a1a1a;border:1px solid #333;border-radius:16px;padding:14px;margin:10px 0}
-.card.yellow{border:2px solid #facc15}
-input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #444;background:#111;color:#fff;margin:6px 0}
-button{padding:12px;border:none;border-radius:10px;background:#facc15;color:#000;font-weight:bold;cursor:pointer;width:100%;margin:4px 0}
-button.dark{background:#333;color:#fff} button.red{background:#ef4444;color:#fff} button.green{background:#22c55e} button.blue{background:#3b82f6;color:#fff}
-.row{display:flex;gap:8px} .row button{flex:1}
-.stat{flex:1;background:#111;border:1px solid #333;border-radius:12px;padding:12px;text-align:center}
-.stat b{font-size:18px;display:block;color:#facc15}
-.item{background:#111;padding:11px;border-radius:12px;margin:7px 0;border:1px solid #333}
-.item.late{border-color:#ef4444;background:#2a0a0a}
-.bottom{position:fixed;bottom:0;left:0;right:0;background:#111;display:flex;padding:8px;gap:4px;border-top:2px solid #facc15;z-index:99}
-.bottom button{flex:1;font-size:11px;padding:10px;background:#222;color:#fff}
-#login{position:fixed;inset:0;background:#0a0a0a;z-index:999;padding:18px;text-align:center;overflow:auto}
-.tabBtn{flex:1;padding:11px;border-radius:11px;background:#333;text-align:center;cursor:pointer;font-weight:bold}
-.tabBtn.active{background:#facc15;color:#000}
-.switch{display:flex;justify-content:space-between;align-items:center;background:#111;padding:10px;border-radius:10px;margin:5px 0;border:1px solid #333}
-.switch input{width:50px;height:25px;accent-color:#facc15}
-.report{background:#111;border:1px dashed #facc15;padding:12px;border-radius:12px;white-space:pre-line;line-height:1.8}
-img{width:100%;border-radius:12px}
-.badge{display:inline-block;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold}
-.badge.safe{background:#22c55e;color:#000} .badge.stolen{background:#ef4444}
+  :root{ --yellow:#facc15; --bg:#0a0a0a; --card:#161616; --line:#2a2a2a; --green:#22c55e; --red:#ef4444; }
+  *{box-sizing:border-box;font-family:Arial,sans-serif}
+  body{margin:0;background:var(--bg);color:#fff;padding:12px;padding-bottom:40px}
+  .container{max-width:520px;margin:auto}
+  .logo{background:var(--yellow);color:#000;border-radius:18px;padding:18px;text-align:center}
+  .logo h1{margin:0;font-size:30px;letter-spacing:3px}
+  .logo p{margin:4px 0 0;opacity:.8}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}
+  .card.active{border:2px solid var(--yellow)}
+  .card.danger{border:2px solid var(--red)}
+  h2{margin:0 0 10px;font-size:17px}
+  input,textarea,select{width:100%;padding:13px;border-radius:12px;border:1px solid #3a3a3a;background:#0f0f0f;color:#fff;margin:6px 0;font-size:15px}
+  button{width:100%;padding:13px;border:none;border-radius:12px;background:var(--yellow);color:#000;font-weight:bold;font-size:15px;cursor:pointer;margin:5px 0}
+  button.secondary{background:#2a2a2a;color:#fff}
+  button.red{background:var(--red);color:#fff}
+  button.green{background:var(--green);color:#000}
+  button.blue{background:#3b82f6;color:#fff}
+  .row{display:flex;gap:8px}.row button{flex:1}
+  .stats{display:flex;gap:8px;margin:10px 0}
+  .stat{flex:1;background:#0f0f0f;border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}
+  .stat b{display:block;font-size:17px;color:var(--yellow)}
+  .stat small{color:#aaa}
+  .item{background:#0f0f0f;border:1px solid var(--line);padding:11px;border-radius:12px;margin:7px 0;font-size:14px;line-height:1.6}
+  .badge{display:inline-block;padding:5px 12px;border-radius:20px;font-size:13px;font-weight:bold}
+  .badge.safe{background:var(--green);color:#000}
+  .badge.stolen{background:var(--red);color:#fff}
+  #map{height:280px;border-radius:14px;border:1px solid var(--line);margin:10px 0}
+  #login{position:fixed;inset:0;background:var(--bg);z-index:999;padding:16px;overflow:auto}
+  .tabs{display:flex;gap:8px;margin-bottom:12px}
+  .tab{flex:1;padding:11px;border-radius:11px;background:#2a2a2a;text-align:center;cursor:pointer;font-weight:bold}
+  .tab.on{background:var(--yellow);color:#000}
+  .photo{width:100%;border-radius:12px}
+  .muted{color:#aaa;font-size:13px;line-height:1.7}
+  .center{text-align:center}
 </style>
 </head>
 <body>
+<div class="container">
 
-<!-- ===== LOGIN ===== -->
+<!-- ================= LOGIN ================= -->
 <div id="login">
-<div class="top"><h1>GHITHAB</h1><p>كلشي في بلاصة وحدة - شركة + حماية التيليفون</p><small>CCROD + FIND</small></div>
-<div style="background:#1a1a1a;padding:16px;border-radius:16px;margin-top:12px;text-align:right">
-<div style="display:flex;gap:8px;margin-bottom:10px"><div class="tabBtn active" id="tabL" onclick="sw('l')">دخول</div><div class="tabBtn" id="tabR" onclick="sw('r')">حساب جديد</div></div>
-<div id="fL"><input id="lEmail" type="email" placeholder="Gmail"><input id="lPass" type="password" placeholder="كلمة السر"><input id="lPin" placeholder="PIN - 4 أرقام - للحماية"><button onclick="login()">دخول 🚀</button></div>
-<div id="fR" style="display:none"><input id="rName" placeholder="الاسم الكامل"><input id="rEmail" type="email" placeholder="Gmail"><input id="rPhone" placeholder="الهاتف - 06XX"><input id="rCin" placeholder="CIN - AB123456"><input id="rPin" placeholder="PIN سري 4 أرقام"><input id="rT1" placeholder="رقم ثقة 1 - الأم"><input id="rT2" placeholder="رقم ثقة 2 - الأخ"><select id="rRole"><option value="PDG">👑 صاحب الشركة - PDG</option><option value="Directeur">🎩 المدير - Directeur</option><option value="Comptable">💰 المسؤول المالي</option><option value="Commercial">📞 المسؤول التجاري</option><option value="RH">👩‍💼 RH</option><option value="Superviseur">🧑‍💼 مسؤول العمليات</option><option value="Agent">👷 خدام الميدان</option><option value="Technicien">🔧 تقني</option><option value="Secretaire">📋 سكرتيرة</option><option value="Owner">📱 صاحب التيليفون - FIND</option></select><input id="rPass" type="password" placeholder="كلمة السر"><label><input type="checkbox" id="agree" style="width:auto"> أنا موافق نتتبع تيليفوني أنا فقط إلا تسرق</label><button onclick="reg()">إنشاء حساب</button></div>
-</div></div>
+  <div class="logo"><h1>GHITHAB FIND</h1><p>لقا تيليفونك - إلا تسرق ولا ضاع</p></div>
+  <div class="card" style="margin-top:14px">
+    <div class="tabs"><div class="tab on" id="tabL" onclick="switchTab('login')">دخول</div><div class="tab" id="tabR" onclick="switchTab('register')">حساب جديد</div></div>
+    <div id="formLogin">
+      <input id="lEmail" type="email" placeholder="Gmail ديالك">
+      <input id="lPin" type="password" placeholder="PIN - 4 أرقام" maxlength="4" inputmode="numeric">
+      <button onclick="doLogin()">دخول 🚀</button>
+      <p class="muted center">تجريبي: كتب أي Gmail و أي PIN و دخول</p>
+    </div>
+    <div id="formRegister" style="display:none">
+      <input id="rName" placeholder="الاسم الكامل">
+      <input id="rEmail" type="email" placeholder="Gmail">
+      <input id="rPhone" placeholder="رقم التيليفون - 06XX">
+      <input id="rPin" placeholder="PIN سري - 4 أرقام" maxlength="4" inputmode="numeric">
+      <input id="rT1" placeholder="رقم ثقة 1 - مثلا الأم">
+      <input id="rT2" placeholder="رقم ثقة 2 - مثلا الأخ">
+      <label class="muted"><input type="checkbox" id="agree" style="width:auto"> أنا موافق نتتبع تيليفوني أنا فقط، إلا تسرق ولا ضاع</label>
+      <button onclick="doRegister()">إنشاء حساب</button>
+    </div>
+  </div>
+  <p class="muted center">⚠️ هاد التطبيق غي لتيليفونك نتا. ما تستعملوش لتتبع شي واحد آخر.</p>
+</div>
 
-<div class="top"><h1>GHITHAB</h1><p>كلشي في بلاصة وحدة</p><small id="userLine"></small></div>
+<!-- ================= HEADER ================= -->
+<div class="logo"><h1>GHITHAB FIND</h1><p id="userLine">لقا تيليفونك</p></div>
 
-<!-- ===== خدمتي ===== -->
-<div class="card yellow"><div style="display:flex;justify-content:space-between;align-items:center"><b>✅ خدمتي</b><button class="dark" style="width:auto;padding:8px 12px" onclick="logout()">خروج 🚪</button></div><div id="myWorkList" style="margin-top:10px"></div></div>
+<!-- ================= STATUS ================= -->
+<div class="card active">
+  <div style="display:flex;justify-content:space-between;align-items:center">
+    <h2>📱 حالة التيليفون</h2>
+    <span id="phoneBadge"><span class="badge safe">✅ آمن</span></span>
+  </div>
+  <p class="muted" id="phoneInfo">Samsung - آدم - آخر تحديث: دابا</p>
+  <div class="stats">
+    <div class="stat"><b id="statCity">الدار البيضاء</b><small>آخر مدينة</small></div>
+    <div class="stat"><b id="statSim">SIM الأصلية</b><small>آخر SIM</small></div>
+    <div class="stat"><b id="statTry">0</b><small>محاولة غالطة</small></div>
+  </div>
+  <button class="red" onclick="reportStolen()">🚨 تيليفوني تسرق - فعل الحماية</button>
+  <button class="green" onclick="markSafe()">✅ لقيتو - رجع آمن</button>
+</div>
 
-<!-- ===== Dashboard الشركة ===== -->
-<div class="card yellow" id="dashCard"><b>📊 لوحة القرار - الشركة</b><div class="row" style="margin-top:10px"><div class="stat"><b id="sClients">0</b><small>الكليان</small></div><div class="stat"><b id="sCash">0</b><small>المدخول</small></div><div class="stat"><b id="sWorkers">0</b><small>الخدامة</small></div></div><div class="row" style="margin-top:8px"><div class="stat"><b id="sOps">0</b><small>العمليات</small></div><div class="stat"><b id="sProfit">0</b><small>الربح</small></div><div class="stat"><b id="sPhones">1</b><small>تيليفونات محمية</small></div></div></div>
+<!-- ================= MAP ================= -->
+<div class="card">
+  <h2>📍 فين كاين التيليفون دابا؟</h2>
+  <div id="map"></div>
+  <p class="muted" id="locText">📍 الدار البيضاء - المعاريف<br>33.5731 , -7.5898 - آخر تحديث: دابا</p>
+  <div class="row">
+    <button class="blue" onclick="openInGoogleMaps()">🗺️ افتح في Google Maps</button>
+    <button class="secondary" onclick="refreshLocation()">🔄 حدث الموقع</button>
+  </div>
+  <button onclick="getRealLocation()">📡 جيب الموقع الحقيقي ديالي - GPS</button>
+</div>
 
-<!-- ===== مؤشر الشركة ===== -->
-<div class="card" id="indicatorCard" style="border:2px solid #facc15;display:none"><b>📈 مؤشر الشركة - كيفاش غادية؟</b><div style="text-align:center;margin:12px 0"><div id="gaugeCircle" style="width:130px;height:130px;border-radius:50%;margin:0 auto;display:flex;align-items:center;justify-content:center;flex-direction:column;border:10px solid #22c55e;background:#111"><b id="gaugeNum" style="font-size:36px">0%</b><small>صحة الشركة</small></div><b id="gaugeText" style="display:block;margin-top:8px;font-size:18px"></b><p id="gaugeAdvice" style="color:#aaa;font-size:13px"></p></div><div id="gaugeDetails"></div></div>
+<!-- ================= THIEF PHOTOS ================= -->
+<div class="card">
+  <h2>📸 شكون هز التيليفون؟</h2>
+  <div id="photosList"><div class="item">ماكاين حتى تصويرة دابا.<br>إلا حاول شي واحد يحل التيليفون بـ Code غالط، الكاميرا غادي تصورو.</div></div>
+  <div class="row">
+    <button onclick="addPhoto()">📸 صور دابا</button>
+    <button class="secondary" onclick="simulateWrongCode()">🔐 جرب Code غالط</button>
+  </div>
+</div>
 
-<!-- ===== GHITHAB FIND - حماية التيليفون ===== -->
-<div class="card" id="findCard" style="border:2px solid #ef4444"><b>📱 GHITHAB FIND - حماية التيليفون من السرقة</b><div style="display:flex;justify-content:space-between;margin-top:8px"><span id="phoneStatus"><span class="badge safe">✅ آمن</span></span><span id="phoneName">Samsung - آدم</span></div><div class="row" style="margin-top:10px"><div class="stat"><b id="sLoc">الدار البيضاء</b><small>آخر موقع</small></div><div class="stat"><b id="sSim">SIM الأصلية</b><small>آخر SIM</small></div><div class="stat"><b id="sTry">0</b><small>محاولات غالطة</small></div></div><button class="red" onclick="reportStolen()">🚨 بلغ أن التيليفون تسرق - فعل كلشي</button><div style="background:#111;border-radius:12px;padding:10px;margin-top:8px"><b>📍 خريطة Live</b><p id="mapText">📍 الدار البيضاء - المعاريف - 33.5731, -7.5898<br><small>آخر تحديث: دابا - كل 5 دقايق</small></p><a id="mapLink" href="https://maps.google.com/?q=33.5731,-7.5898" target="_blank"><button class="blue">🗺️ افتح في Google Maps</button></a><button onclick="refreshLoc()">🔄 حدث الموقع دابا</button><div id="trackLog"></div></div><div style="margin-top:10px"><b>📸 تصاور السارق</b><div id="thiefPhotos"></div><button onclick="takePhoto()">📸 صور السارق دابا</button></div><div style="margin-top:10px"><b>🎛️ التحكم عن بعد - غي صاحب التيليفون</b><div class="row"><button class="red" onclick="remote('lock')">🔒 لوكي</button><button onclick="remote('ring')">🔊 صوت</button></div><div class="row"><button class="blue" onclick="remote('msg')">📱 ميساج</button><button onclick="remote('photo')">📸 صور</button></div><textarea id="remoteMsg" placeholder="الميساج اللي غادي يبان في التيليفون المسروق: هاد التيليفون مسروق - عيط لـ 06XX - إلا رجعتيه غادي نعطيك مكافأة"></textarea><button class="red" onclick="remote('wipe')">🗑️ مسح كلشي - آخر حل</button></div><div style="margin-top:10px"><b>📱 تغيير SIM</b><input id="newSim" placeholder="الرقم الجديد إلا تبدلات SIM - 06XX"><button onclick="simChanged()">⚠️ SIM تبدلات - صيفط SMS للثقة</button><div id="simLog"></div></div></div>
+<!-- ================= REMOTE CONTROL ================= -->
+<div class="card danger">
+  <h2>🎛️ التحكم عن بعد</h2>
+  <div class="row">
+    <button class="red" onclick="remoteAction('lock')">🔒 لوكي التيليفون</button>
+    <button onclick="remoteAction('ring')">🔊 شعل الصوت</button>
+  </div>
+  <textarea id="lockMessage" rows="2">هاد التيليفون مسروق - عيط لـ مولاه - إلا رجعتيه غادي تاخد مكافأة</textarea>
+  <div class="row">
+    <button class="blue" onclick="remoteAction('message')">📱 صيفط هاد الميساج</button>
+    <button class="secondary" onclick="remoteAction('photo')">📸 صور السارق</button>
+  </div>
+  <button class="red" onclick="remoteAction('wipe')">🗑️ مسح كلشي - آخر حل</button>
+  <p class="muted">قبل المسح، كيدير نسخة احتياطية. المسح كيمسح الصور و الواتساب و الحسابات.</p>
+</div>
 
-<!-- ===== تحكم PDG ===== -->
-<div class="card" id="controlCard" style="display:none;border:2px solid #facc15"><b>⚙️ تحكم صاحب الشركة - نقص و زيد اللي بغيتي</b><label>ختار الدور:</label><select id="ctrlRole" onchange="renderControl()"><option value="Directeur">🎩 المدير</option><option value="Comptable">💰 Comptable</option><option value="Commercial">📞 Commercial</option><option value="RH">👩‍💼 RH</option><option value="Superviseur">🧑‍💼 Superviseur</option><option value="Technicien">🔧 Technicien</option><option value="Agent">👷 Agent</option><option value="Secretaire">📋 Secrétaire</option></select><div id="controlList"></div><hr><b>➕ زيد دور جديد:</b><input id="newRoleName" placeholder="اسم الدور الجديد"><button class="blue" onclick="addRole()">زيد دور ➕</button><div id="rolesList"></div><hr><b>⚙️ إعدادات الشركة:</b><input id="companyName" placeholder="اسم الشركة"><input id="companyPhone" placeholder="هاتف الشركة"><button class="green" onclick="saveCompany()">حفظ 💾</button></div>
+<!-- ================= SIM ================= -->
+<div class="card">
+  <h2>📱 واش تبدلات SIM؟</h2>
+  <input id="newSimInput" placeholder="الرقم الجديد - 06XX - إلا تبدلات SIM">
+  <button onclick="simChanged()">⚠️ SIM تبدلات - صيفط تنبيه للثقة</button>
+  <div id="simLog"></div>
+</div>
 
-<div id="navBtns"><div class="row"><button id="btn-clients" onclick="showPage('clients')">الكليان</button><button id="btn-cash" onclick="showPage('cash')">الفلوس</button><button id="btn-res" onclick="showPage('res')">الخدامة</button></div><div class="row"><button id="btn-ops" onclick="showPage('ops')">العمليات</button><button id="btn-decision" onclick="showPage('decision')">القرار</button><button id="btn-find" onclick="showPage('find')">📱 FIND</button></div></div>
+<!-- ================= TRUSTED ================= -->
+<div class="card">
+  <h2>👥 أرقام الثقة</h2>
+  <input id="trusted1" placeholder="رقم ثقة 1 - الأم">
+  <input id="trusted2" placeholder="رقم ثقة 2 - الأخ">
+  <button class="secondary" onclick="saveTrusted()">حفظ أرقام الثقة 💾</button>
+</div>
 
-<div id="p-clients" class="card"><b>👥 الكليان</b><input id="cName" placeholder="اسم الكليان"><input id="cPhone" placeholder="تيليفون"><input id="cService" placeholder="الخدمة"><input id="cPrice" type="number" placeholder="الثمن"><label>بداية العقد:</label><input id="cStart" type="date"><label>نهاية العقد:</label><input id="cEnd" type="date"><select id="cStatus"><option>🟢 غادي مزيان</option><option>🟡 متأخر شوية</option><option>🔴 متأخر بزاف</option><option>✅ سالا</option></select><button onclick="addClient()">زيد كليان ➕</button><div id="clientsList"></div></div>
-<div id="p-cash" class="card" style="display:none"><b>💰 الفلوس</b><div style="text-align:center"><b>الربح = المدخول - المصروف</b><h2 id="profitShow">0</h2></div><select id="cashType"><option value="in">⬆️ مدخول</option><option value="out">⬇️ مصروف</option></select><input id="cashDesc" placeholder="علاش؟"><input id="cashAmount" type="number" placeholder="شحال؟"><button onclick="addCash()">سجل 💰</button><div id="cashList"></div><hr><b>🧾 الفكتورات - غي صاحب الشركة كيسني</b><input id="invClient" placeholder="كليان الفاكتورة"><input id="invAmount" type="number" placeholder="مبلغ الفاكتورة"><button class="blue" onclick="addInvoice()">زيد فاكتورة 🧾</button><div id="invList"></div></div>
-<div id="p-res" class="card" style="display:none"><b>👥 الخدامة</b><input id="wName" placeholder="اسم الخدام"><input id="wPhone" placeholder="تيليفون"><select id="wRole"><option>🔧 تقني</option><option>👷 عامل ميدان</option><option>🧑‍💼 مسؤول</option><option>👩‍💼 RH</option><option>📋 سكرتيرة</option><option>💰 محاسب</option></select><input id="wPlace" placeholder="البلاصة - فين خدام؟"><input id="wSalary" type="number" placeholder="الصالير"><select id="wPresence"><option>✅ حاضر</option><option>❌ غائب</option><option>🏖️ كونجي</option><option>🤒 مريض</option></select><button onclick="addWorker()">زيد خدام ➕</button><div id="workersList"></div><hr><b>📦 سطوك</b><input id="stockName" placeholder="السلعة"><select id="stockQty"><option>✅ كاينة</option><option>⚠️ قربات تسالي</option><option>❌ ما كايناش</option></select><button class="dark" onclick="addStock()">سجل سطوك 📦</button><div id="stockList"></div></div>
-<div id="p-ops" class="card" style="display:none"><b>🛠️ العمليات</b><input id="oTitle" placeholder="العملية / الخدمة"><select id="oWorker"></select><select id="oStatus"><option>🟢 مزيانة</option><option>🟡 مشكل صغير</option><option>🔴 مشكل كبير</option></select><textarea id="oReport" placeholder="تقرير العملية"></textarea><button onclick="addOp()">سجل عملية 📋</button><div id="opsList"></div></div>
-<div id="p-decision" class="card" style="display:none"><b>👑 القرار - تقرير يومي</b><div id="dailyReport" class="report"></div><button class="green" onclick="sendWhatsApp()">📤 صيفط في واتساب - للبوليس / للفريق</button></div>
-<div id="p-find" class="card" style="display:none"><b>📱 GHITHAB FIND</b><button onclick="document.getElementById('findCard').scrollIntoView()">دخل لـ FIND 📱</button></div>
-<div id="p-problems" class="card" style="display:none"><b>⚠️ مشاكل الشركة + التيليفون</b><div id="problemsList"></div></div>
+<!-- ================= REPORT ================= -->
+<div class="card">
+  <h2>👮 تقرير للبوليس</h2>
+  <div class="item" id="reportBox" style="white-space:pre-line"></div>
+  <button class="green" onclick="sendWhatsApp()">📤 صيفط التقرير في واتساب</button>
+  <button class="secondary" onclick="copyReport()">📋 كوبي التقرير</button>
+</div>
 
-<div class="card" id="techCard" style="display:none;border:2px solid #ef4444"><b>🔧 طوارئ - التقني</b><div class="row"><button class="red" onclick="techAlert('⛽ تسلا ليه الغازوال')">⛽ غازوال</button><button class="red" onclick="techAlert('💳 تسلات روشارج جواز')">💳 جواز</button></div><div class="row"><button class="red" onclick="techAlert('🚗 عطب في السيارة')">🚗 عطب</button><button class="red" onclick="techAlert('🤒 مريض')">🤒 مريض</button></div><input id="techReason" placeholder="تفسير - علاش ما سلاتش؟"><button onclick="techAlert('⚠️ ما سلاتش: '+document.getElementById('techReason').value)">⚠️ ما سلاتش - تفسير</button><button class="blue" onclick="shareWork()">📤 برطاجي خدمتي</button><div id="techList"></div></div>
+<!-- ================= LOG ================= -->
+<div class="card">
+  <h2>📋 شنو وقع؟ - السجل</h2>
+  <div id="logList"></div>
+  <button class="secondary" onclick="doLogout()">خروج 🚪</button>
+</div>
 
-<div class="card"><b>💬 دردشة</b><div id="chatBox" style="background:#111;border-radius:12px;padding:10px;max-height:200px;overflow:auto"></div><input id="chatInput" placeholder="كتب ميساج..."><button onclick="sendMsg()">📤 صيفط</button><button class="red" onclick="sendUrgent()">🚨 ضرورة قصوى - للمدير</button></div>
+<p class="muted center">GHITHAB FIND v1.0 - مصنوع في المغرب 🇲🇦<br>غي لتيليفونك نتا - بموافقتك</p>
 
-<div class="bottom"><button onclick="window.scrollTo(0,0)">🏠 خدمتي</button><button id="bCash" onclick="showPage('cash')">💰 فلوس</button><button id="bRes" onclick="showPage('res')">👥 خدامة</button><button id="bOps" onclick="showPage('ops')">🛠️ عمليات</button><button id="bFind" onclick="showPage('find')">📱 FIND</button></div>
+</div>
 
 <script>
-let users=JSON.parse(localStorage.getItem('ghithab_users')||'[]');
-let user=JSON.parse(localStorage.getItem('ghithab_current')||'null');
-let clients=JSON.parse(localStorage.getItem('ghithab_clients')||'[]');
-let cash=JSON.parse(localStorage.getItem('ghithab_cash')||'[]');
-let workers=JSON.parse(localStorage.getItem('ghithab_workers')||'[]');
-let ops=JSON.parse(localStorage.getItem('ghithab_ops')||'[]');
-let invoices=JSON.parse(localStorage.getItem('ghithab_inv')||'[]');
-let stocks=JSON.parse(localStorage.getItem('ghithab_stock')||'[]');
-let problems=JSON.parse(localStorage.getItem('ghithab_prob')||'[]');
-let msgs=JSON.parse(localStorage.getItem('ghithab_msgs')||'[]');
-let logs=JSON.parse(localStorage.getItem('ghithab_logs')||'[]');
-let photos=JSON.parse(localStorage.getItem('ghithab_photos')||'[]');
-let perms=JSON.parse(localStorage.getItem('ghithab_perms')||'{}');
-let customRoles=JSON.parse(localStorage.getItem('ghithab_roles')||'[]');
-let company=JSON.parse(localStorage.getItem('ghithab_company')||'{"name":"GHITHAB","phone":""}');
-function saveAll(){localStorage.setItem('ghithab_users',JSON.stringify(users));localStorage.setItem('ghithab_clients',JSON.stringify(clients));localStorage.setItem('ghithab_cash',JSON.stringify(cash));localStorage.setItem('ghithab_workers',JSON.stringify(workers));localStorage.setItem('ghithab_ops',JSON.stringify(ops));localStorage.setItem('ghithab_inv',JSON.stringify(invoices));localStorage.setItem('ghithab_stock',JSON.stringify(stocks));localStorage.setItem('ghithab_prob',JSON.stringify(problems));localStorage.setItem('ghithab_msgs',JSON.stringify(msgs));localStorage.setItem('ghithab_logs',JSON.stringify(logs));localStorage.setItem('ghithab_photos',JSON.stringify(photos));localStorage.setItem('ghithab_perms',JSON.stringify(perms));localStorage.setItem('ghithab_roles',JSON.stringify(customRoles));localStorage.setItem('ghithab_company',JSON.stringify(company));}
-function isPDG(){return user&&user.role.includes('PDG');}
-function isDirector(){return user&&user.role.includes('Directeur');}
-function isBoss(){return isPDG()||isDirector()||(user&&user.role.includes('Owner'));}
-function isTech(){return user&&(user.role.includes('Technicien')||user.role.includes('Agent'));}
-function canAdd(){return isBoss();}
-function sw(t){document.getElementById('tabL').classList.toggle('active',t==='l');document.getElementById('tabR').classList.toggle('active',t==='r');document.getElementById('fL').style.display=t==='l'?'block':'none';document.getElementById('fR').style.display=t==='r'?'block':'none';}
-function reg(){let n=document.getElementById('rName').value.trim();let em=document.getElementById('rEmail').value.trim().toLowerCase();let ps=document.getElementById('rPass').value.trim();let pin=document.getElementById('rPin').value.trim();if(!n||!em||!ps||!pin) return alert('عمر الاسم + Gmail + PIN + كلمة السر');if(users.find(u=>u.email===em)) return alert('Gmail مسجل');if(!document.getElementById('agree').checked) return alert('خاصك توافق على الشروط');let u={name:n,email:em,phone:document.getElementById('rPhone').value,cin:document.getElementById('rCin').value,pin,trusted1:document.getElementById('rT1').value,trusted2:document.getElementById('rT2').value,role:document.getElementById('rRole').value,pass:ps};if(!users.length) u.role='👑 صاحب الشركة - PDG';users.push(u);localStorage.setItem('ghithab_current',JSON.stringify(u));user=u;saveAll();show();}
-function login(){let em=document.getElementById('lEmail').value.trim().toLowerCase();let ps=document.getElementById('lPass').value.trim();let pin=document.getElementById('lPin').value.trim();let u=users.find(x=>x.email===em&&x.pass===ps&&x.pin===pin);if(!u) return alert('Gmail ولا كلمة السر ولا PIN غالطة');localStorage.setItem('ghithab_current',JSON.stringify(u));user=u;show();}
-function logout(){localStorage.removeItem('ghithab_current');location.reload();}
-function show(){if(!user) return;document.getElementById('login').style.display='none';document.getElementById('userLine').innerText=user.name+' - '+user.role+' - '+company.name;apply();render();renderControl();}
-function apply(){document.getElementById('dashCard').style.display=isBoss()?'block':'none';document.getElementById('indicatorCard').style.display=isBoss()?'block':'none';document.getElementById('controlCard').style.display=isPDG()?'block':'none';document.getElementById('btn-clients').style.display=isBoss()?'block':'none';document.getElementById('btn-cash').style.display=isBoss()?'block':'none';document.getElementById('btn-res').style.display=isBoss()?'block':'none';document.getElementById('btn-ops').style.display=isBoss()?'block':'none';document.getElementById('btn-decision').style.display=isBoss()?'block':'none';document.getElementById('bCash').style.display=isBoss()?'block':'none';document.getElementById('bRes').style.display=isBoss()?'block':'none';document.getElementById('bOps').style.display=isBoss()?'block':'none';document.getElementById('techCard').style.display=isTech()?'block':'none';document.getElementById('navBtns').style.display=isBoss()?'block':'none';if(!isBoss()){['clients','cash','res','ops','decision','find','problems'].forEach(x=>document.getElementById('p-'+x).style.display='none');}}
-if(user) show();
-function showPage(p){if(!isBoss()&&p!=='find') return;['clients','cash','res','ops','decision','find','problems'].forEach(x=>document.getElementById('p-'+x).style.display=x===p?'block':'none');window.scrollTo(0,300);}
-function renderControl(){if(!isPDG()) return;let role=document.getElementById('ctrlRole').value;let pages=[['clients','👥 الكليان'],['cash','💰 الفلوس'],['res','👥 الخدامة'],['ops','🛠️ العمليات']];document.getElementById('controlList').innerHTML=pages.map(([k,l])=>`<div class="switch"><span>${l}</span><input type="checkbox" ${perms[role]&&perms[role].includes(k)?'checked':''} onchange="togglePerm('${role}','${k}',this.checked)"></div>`).join('');document.getElementById('rolesList').innerHTML=customRoles.map((r,i)=>`<div class="item">${r} <button class="red" style="width:auto;padding:6px 10px" onclick="delRole(${i})">حيد</button></div>`).join('');document.getElementById('companyName').value=company.name;document.getElementById('companyPhone').value=company.phone;}
-function togglePerm(role,page,on){if(!perms[role]) perms[role]=[];if(on){if(!perms[role].includes(page)) perms[role].push(page);}else{perms[role]=perms[role].filter(p=>p!==page);}saveAll();renderControl();}
-function addRole(){let n=document.getElementById('newRoleName').value.trim();if(!n) return;customRoles.push(n);perms[n]=[];let o=document.createElement('option');o.value=n;o.text=n;document.getElementById('ctrlRole').appendChild(o);saveAll();renderControl();document.getElementById('newRoleName').value='';}
-function delRole(i){let r=customRoles[i];delete perms[r];customRoles.splice(i,1);saveAll();renderControl();}
-function saveCompany(){company={name:document.getElementById('companyName').value||'GHITHAB',phone:document.getElementById('companyPhone').value};saveAll();location.reload();}
-function addClient(){if(!canAdd()) return;let n=document.getElementById('cName').value.trim();if(!n) return;clients.push({name:n,phone:document.getElementById('cPhone').value,service:document.getElementById('cService').value,price:parseInt(document.getElementById('cPrice').value)||0,start:document.getElementById('cStart').value,end:document.getElementById('cEnd').value,status:document.getElementById('cStatus').value,by:user.name});saveAll();render();document.getElementById('cName').value='';}
-function addCash(){if(!canAdd()) return;let amt=parseInt(document.getElementById('cashAmount').value);if(!amt) return;cash.push({type:document.getElementById('cashType').value,desc:document.getElementById('cashDesc').value,amount:amt,by:user.name});saveAll();render();}
-function addInvoice(){if(!canAdd()) return;let cl=document.getElementById('invClient').value.trim();let amt=parseInt(document.getElementById('invAmount').value);if(!cl||!amt) return;invoices.push({client:cl,amount:amt,signed:false,by:user.name});saveAll();render();}
-function signInvoice(i){if(!isPDG()) return;invoices[i].signed=true;invoices[i].signedBy=user.name;saveAll();render();}
-function addWorker(){if(!canAdd()) return;let n=document.getElementById('wName').value.trim();if(!n) return;workers.push({name:n,phone:document.getElementById('wPhone').value,role:document.getElementById('wRole').value,place:document.getElementById('wPlace').value,salary:parseInt(document.getElementById('wSalary').value)||0,presence:document.getElementById('wPresence').value});saveAll();render();}
-function addStock(){if(!canAdd()) return;stocks.push({name:document.getElementById('stockName').value,qty:document.getElementById('stockQty').value});saveAll();render();}
-function addOp(){if(!canAdd()) return;let t=document.getElementById('oTitle').value.trim();if(!t) return;let to=document.getElementById('oWorker').value;let toUser=users.find(u=>u.name===to.split(' - ')[0]);ops.push({title:t,worker:to,toEmail:toUser?toUser.email:'',status:document.getElementById('oStatus').value,report:document.getElementById('oReport').value,by:user.name});saveAll();render();}
-function finishMyOp(i){ops[i].status='✅ سالا';saveAll();render();}
-function techAlert(txt){problems.push({text:txt,by:user.name+' - '+user.role,time:new Date().toLocaleString('ar-MA')});saveAll();render();}
-function shareWork(){let w=prompt('شنو خدمتي؟');if(!w) return;problems.push({text:'📤 '+w,by:user.name});saveAll();render();}
-function sendMsg(){let t=document.getElementById('chatInput').value.trim();if(!t) return;msgs.push({from:user.name+' - '+user.role,text:t,fromEmail:user.email});saveAll();render();document.getElementById('chatInput').value='';}
-function sendUrgent(){let r=prompt('علاش ضرورة قصوى؟');if(!r) return;msgs.push({from:user.name+' 🚨',text:r,fromEmail:user.email});saveAll();render();}
-// ===== FIND =====
-function reportStolen(){document.getElementById('phoneStatus').innerHTML='<span class="badge stolen">🔴 مسروق</span>';logs.push('🚨 تبلغ أن التيليفون تسرق - '+new Date().toLocaleString('ar-MA'));saveAll();render();alert('✅ فعلنا كلشي: تتبع GPS + تصوير + SMS للثقة');}
-function refreshLoc(){let lat=(33.57+Math.random()*0.02).toFixed(5);let lng=(-7.59+Math.random()*0.02).toFixed(5);document.getElementById('mapText').innerHTML=`📍 موقع جديد: ${lat}, ${lng}<br><small>${new Date().toLocaleString('ar-MA')}</small>`;document.getElementById('mapLink').href=`https://maps.google.com/?q=${lat},${lng}`;logs.push(`📍 موقع: ${lat},${lng}`);saveAll();render();}
-function takePhoto(){let p=prompt('حط لينك التصويرة - ولا خليها Demo');photos.push({url:p||'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400',time:new Date().toLocaleString('ar-MA')});saveAll();render();}
-function remote(cmd){let m=document.getElementById('remoteMsg').value||'هاد التيليفون مسروق - عيط لـ مولاه';let txt={lock:'🔒 تلوكا - ميساج: '+m,ring:'🔊 تشعل الصوت',msg:'📱 تصيفط ميساج: '+m,photo:'📸 تصور السارق',wipe:'🗑️ تمسح كلشي - Backup تسجلات'}[cmd];logs.push(txt);saveAll();render();alert(txt);}
-function simChanged(){let n=document.getElementById('newSim').value.trim();if(!n) return;document.getElementById('sSim').innerText=n;document.getElementById('simLog').innerHTML=`<div class="item">⚠️ SIM تبدلات - رقم جديد: ${n} - SMS تصيفط للثقة</div>`;logs.push('⚠️ SIM تبدلات: '+n);saveAll();render();}
-function sendWhatsApp(){window.open('https://wa.me/?text='+encodeURIComponent(document.getElementById('dailyReport').innerText),'_blank');}
-function calcIndicator(){let tw=workers.length||1;let pr=workers.filter(w=>w.presence.includes('حاضر')).length;let ps=Math.round(pr/tw*100);let tc=clients.length||1;let oc=clients.filter(c=>c.status.includes('مزيان')).length;let cs=Math.round(oc/tc*100);let to=ops.length||1;let oo=ops.filter(o=>o.status.includes('مزيانة')||o.status.includes('سالا')).length;let os=Math.round(oo/to*100);let ts=stocks.length||1;let oks=stocks.filter(s=>s.qty.includes('كاينة')).length;let ss=Math.round(oks/ts*100);let inc=cash.filter(c=>c.type==='in').reduce((s,c)=>s+c.amount,0);let out=cash.filter(c=>c.type==='out').reduce((s,c)=>s+c.amount,0);let cashS=inc===0&&out===0?70:(inc>out?90:inc===out?60:30);let ti=invoices.length||1;let si=invoices.filter(i=>i.signed).length;let invS=Math.round(si/ti*100);let global=Math.round((ps*25+cs*20+os*25+ss*10+cashS*10+invS*10)/100);return {global,ps,cs,os,ss,cashS,invS,pr,tw,oc,tc,oo,to,oks,ts,inc,out,si,ti};}
-function renderIndicator(){if(!isBoss()) return;let d=calcIndicator();let color=d.global>=80?'#22c55e':d.global>=60?'#facc15':d.global>=40?'#f59e0b':'#ef4444';let text=d.global>=80?'✅ الشركة غادية مزيان':d.global>=60?'🟡 غادية - خلل صغير':d.global>=40?'🟠 متعطلة - تدخل دابا':'🔴 في خطر - تدخل فورا';let advice='';if(d.ps<80) advice+=`⚠️ الحضور: ${d.pr}/${d.tw} - الخلل في RH<br>`;if(d.cs<80) advice+=`⚠️ الكليان: ${d.oc}/${d.tc} مزيانين<br>`;if(d.os<80) advice+=`⚠️ العمليات: ${d.oo}/${d.to} مزيانين<br>`;if(d.ss<80) advice+=`⚠️ السطوك: ${d.oks}/${d.ts}<br>`;if(d.cashS<60) advice+=`⚠️ الفلوس: دخلات ${d.inc} - خرجات ${d.out}<br>`;if(d.invS<80) advice+=`⚠️ الفكتورات: ${d.si}/${d.ti} مسينيين<br>`;if(!advice) advice='✅ كلشي مزيان';document.getElementById('gaugeCircle').style.borderColor=color;document.getElementById('gaugeNum').innerText=d.global+'%';document.getElementById('gaugeNum').style.color=color;document.getElementById('gaugeText').innerText=text;document.getElementById('gaugeAdvice').innerHTML=advice;document.getElementById('gaugeDetails').innerHTML=`<div style="background:#111;padding:10px;border-radius:10px"><div style="display:flex;justify-content:space-between;padding:6px;border-bottom:1px solid #333"><span>👥 الحضور</span><b>${d.ps}%</b></div><div style="display:flex;justify-content:space-between;padding:6px;border-bottom:1px solid #333"><span>👥 الكليان</span><b>${d.cs}%</b></div><div style="display:flex;justify-content:space-between;padding:6px;border-bottom:1px solid #333"><span>🛠️ العمليات</span><b>${d.os}%</b></div><div style="display:flex;justify-content:space-between;padding:6px;border-bottom:1px solid #333"><span>📦 السطوك</span><b>${d.ss}%</b></div><div style="display:flex;justify-content:space-between;padding:6px;border-bottom:1px solid #333"><span>💰 الفلوس</span><b>${d.cashS}% - ${d.inc-d.out}</b></div><div style="display:flex;justify-content:space-between;padding:6px"><span>🧾 الفكتورات</span><b>${d.invS}%</b></div></div>`;}
-function render(){
-if(!user) return;
-let myOps=isBoss()?ops:ops.filter(o=>o.toEmail===user.email);
-document.getElementById('myWorkList').innerHTML=myOps.map(o=>`<div class="item"><b>${o.title}</b> - ${o.status}<br><small>من ${o.by} - لـ ${o.worker} - ${o.report}</small><br>${o.toEmail===user.email?`<button class="green" onclick="finishMyOp(${ops.indexOf(o)})">✅ ساليتها</button>`:''}</div>`).join('')||'<p style="color:#888;text-align:center">ماكاين حتى خدمة دابا</p>';
-if(isBoss()){let inc=cash.filter(c=>c.type==='in').reduce((s,c)=>s+c.amount,0);let out=cash.filter(c=>c.type==='out').reduce((s,c)=>s+c.amount,0);document.getElementById('sClients').innerText=clients.length;document.getElementById('sCash').innerText=inc;document.getElementById('sWorkers').innerText=workers.length;document.getElementById('sOps').innerText=ops.length;document.getElementById('sProfit').innerText=inc-out;document.getElementById('profitShow').innerText=inc-out;document.getElementById('dailyReport').innerText=`📊 تقرير GHITHAB - ${new Date().toLocaleDateString('ar-MA')}\nالشركة: ${company.name}\nالكليان: ${clients.length} - الخدامة: ${workers.length} - العمليات: ${ops.length}\nدخلات: ${inc} - خرجات: ${out} - الربح: ${inc-out}\nالتيليفون: ${document.getElementById('phoneStatus').innerText} - ${document.getElementById('mapText').innerText}`;renderIndicator();}
-document.getElementById('clientsList').innerHTML=clients.map(c=>{let days='';if(c.end){let d=Math.ceil((new Date(c.end)-new Date())/86400000);days=d<0?'🔴 سالا العقد':d<15?`🟡 بقا ${d} يوم`:`🟢 بقا ${d} يوم`;}return `<div class="item"><b>${c.name}</b> - ${c.service} - ${c.price}<br><small>${c.start||''} → ${c.end||''} - ${days} - ${c.status}</small></div>`;}).join('');
-document.getElementById('cashList').innerHTML=cash.slice().reverse().map(c=>`<div class="item">${c.type==='in'?'⬆️':'⬇️'} ${c.amount} - ${c.desc}</div>`).join('');
-document.getElementById('invList').innerHTML=invoices.map((iv,i)=>`<div class="item"><b>🧾 ${iv.client} - ${iv.amount}</b><br>${iv.signed?'✅ مسينية من '+iv.signedBy:'⏳ ما تسينات'} ${iv.signed?'':`<button class="green" onclick="signInvoice(${i})">✍️ سني</button>`}</div>`).join('');
-document.getElementById('workersList').innerHTML=workers.map(w=>`<div class="item"><b>${w.name} - ${w.role}</b><br><small>${w.phone} - ${w.place} - ${w.salary} - ${w.presence}</small></div>`).join('');
-document.getElementById('stockList').innerHTML=stocks.map(s=>`<div class="item">📦 ${s.name} - ${s.qty}</div>`).join('');
-document.getElementById('oWorker').innerHTML=users.map(u=>`<option>${u.name} - ${u.role}</option>`).join('');
-document.getElementById('opsList').innerHTML=ops.map(o=>`<div class="item"><b>${o.title}</b> - ${o.status}</div>`).join('');
-document.getElementById('techList').innerHTML=problems.filter(p=>p.text.includes('⛽')||p.text.includes('💳')).map(p=>`<div class="item">${p.text}</div>`).join('');
-document.getElementById('problemsList').innerHTML=problems.map(p=>`<div class="item">${p.text} - ${p.by} - ${p.time||''}</div>`).join('')||'ماكاين حتى مشكل';
-document.getElementById('trackLog').innerHTML=logs.slice().reverse().map(l=>`<div class="item">${l}</div>`).join('');
-document.getElementById('thiefPhotos').innerHTML=photos.map(p=>`<div class="item"><img src="${p.url}"><small>${p.time}</small></div>`).join('')||'<div class="item">ماكاين حتى تصويرة دابا</div>';
-let vis=isTech()?msgs.filter(m=>m.fromEmail===user.email):msgs;
-document.getElementById('chatBox').innerHTML=vis.map(m=>`<div style="background:#222;padding:8px;border-radius:10px;margin:5px 0"><b>${m.from}</b><br>${m.text}</div>`).join('');
+// ---------- البيانات - كتحفظ في التيليفون ----------
+let state = JSON.parse(localStorage.getItem('ghithab_find_v1') || '{"user":null,"status":"safe","lat":33.5731,"lng":-7.5898,"city":"الدار البيضاء","sim":"SIM الأصلية","tries":0,"photos":[],"logs":[],"trusted1":"","trusted2":""}');
+function save(){ localStorage.setItem('ghithab_find_v1', JSON.stringify(state)); }
+
+// ---------- الخريطة ----------
+let map, marker;
+function initMap(){
+  map = L.map('map').setView([state.lat, state.lng], 14);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19}).addTo(map);
+  marker = L.marker([state.lat, state.lng]).addTo(map).bindPopup('📱 التيليفون هنا').openPopup();
 }
-render(); renderControl();
+function updateMap(){
+  if(!map) return;
+  map.setView([state.lat, state.lng], 14);
+  marker.setLatLng([state.lat, state.lng]).bindPopup('📱 التيليفون هنا - '+state.city).openPopup();
+  document.getElementById('locText').innerHTML = `📍 ${state.city}<br>${state.lat.toFixed(5)} , ${state.lng.toFixed(5)} - آخر تحديث: ${new Date().toLocaleString('ar-MA')}`;
+}
+
+// ---------- Tabs ----------
+function switchTab(t){
+  document.getElementById('tabL').classList.toggle('on', t==='login');
+  document.getElementById('tabR').classList.toggle('on', t==='register');
+  document.getElementById('formLogin').style.display = t==='login'?'block':'none';
+  document.getElementById('formRegister').style.display = t==='register'?'block':'none';
+}
+
+// ---------- دخول / تسجيل ----------
+function doRegister(){
+  let name = document.getElementById('rName').value.trim();
+  let email = document.getElementById('rEmail').value.trim();
+  let pin = document.getElementById('rPin').value.trim();
+  if(!name || !email || !pin) return alert('عمر الاسم + Gmail + PIN');
+  if(!document.getElementById('agree').checked) return alert('خاصك توافق على الشروط');
+  state.user = { name, email, phone: document.getElementById('rPhone').value, pin };
+  state.trusted1 = document.getElementById('rT1').value;
+  state.trusted2 = document.getElementById('rT2').value;
+  addLog('✅ تسجلتي - الحماية تفعيلات');
+  save(); showApp();
+}
+function doLogin(){
+  let email = document.getElementById('lEmail').value.trim();
+  let pin = document.getElementById('lPin').value.trim();
+  if(!email || !pin) return alert('عمر Gmail + PIN');
+  if(!state.user) state.user = { name:'آدم', email, pin };
+  if(state.user && state.user.pin && state.user.pin !== pin) return alert('PIN غالط');
+  addLog('✅ دخلتي');
+  save(); showApp();
+}
+function doLogout(){ localStorage.removeItem('ghithab_find_v1'); location.reload(); }
+function showApp(){
+  if(!state.user) return;
+  document.getElementById('login').style.display='none';
+  document.getElementById('userLine').innerText = state.user.name + ' - ' + state.user.email;
+  document.getElementById('trusted1').value = state.trusted1 || '';
+  document.getElementById('trusted2').value = state.trusted2 || '';
+  render();
+}
+
+// ---------- التيليفون تسرق / لقيتو ----------
+function reportStolen(){
+  state.status = 'stolen';
+  addLog('🚨 تبلغ أن التيليفون تسرق - تفعيل: تتبع GPS + تصوير + تنبيه للثقة');
+  save(); render();
+  alert('✅ فعلنا كلشي:\n📍 تتبع GPS\n📸 تصوير السارق\n📱 تنبيه للأرقام الثقة');
+}
+function markSafe(){
+  state.status = 'safe';
+  addLog('✅ التيليفون رجع آمن');
+  save(); render();
+}
+
+// ---------- الموقع ----------
+function refreshLocation(){
+  // Demo: حركة صغيرة - في التطبيق الحقيقي غادي يجي من GPS
+  state.lat += (Math.random()-0.5)*0.01;
+  state.lng += (Math.random()-0.5)*0.01;
+  addLog(`📍 موقع جديد: ${state.lat.toFixed(5)}, ${state.lng.toFixed(5)}`);
+  save(); render();
+}
+function getRealLocation(){
+  if(!navigator.geolocation) return alert('GPS ما خدامش في هاد المتصفح');
+  navigator.geolocation.getCurrentPosition(pos=>{
+    state.lat = pos.coords.latitude; state.lng = pos.coords.longitude; state.city = 'موقعك الحقيقي - GPS';
+    addLog(`📡 موقع GPS حقيقي: ${state.lat.toFixed(5)}, ${state.lng.toFixed(5)}`);
+    save(); render();
+  }, ()=> alert('خاصك توافق على GPS'));
+}
+function openInGoogleMaps(){ window.open(`https://maps.google.com/?q=${state.lat},${state.lng}`,'_blank'); }
+
+// ---------- تصاور السارق ----------
+function addPhoto(){
+  let url = prompt('حط لينك التصويرة - ولا خليها فارغة للتجربة');
+  state.photos.push({ url: url || 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=500', time: new Date().toLocaleString('ar-MA') });
+  addLog('📸 تصور السارق');
+  save(); render();
+}
+function simulateWrongCode(){
+  state.tries++;
+  addLog(`🔐 محاولة Code غالطة - عدد المحاولات: ${state.tries}`);
+  if(state.tries >= 3){
+    addLog('📸 3 محاولات غالطة - الكاميرا صورات السارق');
+    state.photos.push({ url:'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=500', time: new Date().toLocaleString('ar-MA') });
+  }
+  save(); render();
+}
+
+// ---------- تحكم عن بعد ----------
+function remoteAction(cmd){
+  let msg = document.getElementById('lockMessage').value;
+  let texts = {
+    lock:'🔒 تلوكا التيليفون - الميساج اللي غادي يبان: '+msg,
+    ring:'🔊 تشعل الصوت بقوة - حتى إلا كان Silent',
+    message:'📱 تصيفط الميساج للتيليفون: '+msg,
+    photo:'📸 تصور السارق دابا',
+    wipe:'🗑️ تمسح كلشي - Backup تسجلات قبل المسح'
+  };
+  addLog(texts[cmd]);
+  save(); render();
+  alert(texts[cmd]);
+}
+
+// ---------- SIM ----------
+function simChanged(){
+  let n = document.getElementById('newSimInput').value.trim();
+  if(!n) return alert('كتب الرقم الجديد');
+  state.sim = n;
+  addLog(`⚠️ SIM تبدلات - رقم جديد: ${n} - تنبيه تصيفط لـ ${state.trusted1 || 'الثقة'} و ${state.trusted2 || 'الثقة'}`);
+  document.getElementById('simLog').innerHTML = `<div class="item">⚠️ SIM تبدلات<br>رقم جديد: ${n}<br>SMS تصيفط للأرقام الثقة</div>`;
+  save(); render();
+}
+function saveTrusted(){
+  state.trusted1 = document.getElementById('trusted1').value;
+  state.trusted2 = document.getElementById('trusted2').value;
+  save(); alert('✅ تحفظو أرقام الثقة');
+}
+
+// ---------- تقرير ----------
+function buildReport(){
+  return `📊 تقرير GHITHAB FIND - ${new Date().toLocaleDateString('ar-MA')}
+الاسم: ${state.user ? state.user.name : 'آدم'}
+التيليفون: ${state.user ? state.user.phone : ''}
+الحالة: ${state.status === 'stolen' ? '🔴 مسروق' : '✅ آمن'}
+آخر موقع: ${state.city} - ${state.lat.toFixed(5)}, ${state.lng.toFixed(5)}
+https://maps.google.com/?q=${state.lat},${state.lng}
+آخر SIM: ${state.sim}
+محاولات غالطة: ${state.tries}
+تصاور السارق: ${state.photos.length}`;
+}
+function sendWhatsApp(){ window.open('https://wa.me/?text='+encodeURIComponent(buildReport()),'_blank'); }
+function copyReport(){ navigator.clipboard.writeText(buildReport()).then(()=>alert('✅ تكوبا التقرير')); }
+
+// ---------- سجل ----------
+function addLog(text){ state.logs.unshift(text + ' - ' + new Date().toLocaleString('ar-MA')); if(state.logs.length>30) state.logs.pop(); }
+
+// ---------- عرض ----------
+function render(){
+  document.getElementById('phoneBadge').innerHTML = state.status==='stolen' ? '<span class="badge stolen">🔴 مسروق</span>' : '<span class="badge safe">✅ آمن</span>';
+  document.getElementById('statCity').innerText = state.city;
+  document.getElementById('statSim').innerText = state.sim;
+  document.getElementById('statTry').innerText = state.tries;
+  document.getElementById('reportBox').innerText = state.user ? buildReport() : 'سجل دخول باش يبان التقرير';
+  document.getElementById('photosList').innerHTML = state.photos.map(p=>`<div class="item"><img class="photo" src="${p.url}"><small>${p.time} - تصويرة السارق</small></div>`).join('') || '<div class="item">ماكاين حتى تصويرة دابا.</div>';
+  document.getElementById('logList').innerHTML = state.logs.map(l=>`<div class="item">${l}</div>`).join('') || '<div class="item">ماكاين والو دابا</div>';
+  updateMap();
+}
+
+initMap();
+if(state.user) showApp(); else render();
 </script>
 </body>
 </html>
