@@ -3,335 +3,205 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GHITHAB FIND - لقا تيليفونك</title>
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<title>عيادة الابتسامة | طب وتجميل الأسنان</title>
+<meta name="description" content="عيادة أسنان عصرية: زراعة، تقويم، تبييض وعلاج بدون ألم. احجز موعدك عبر واتساب.">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-  :root{ --yellow:#facc15; --bg:#0a0a0a; --card:#161616; --line:#2a2a2a; --green:#22c55e; --red:#ef4444; }
-  *{box-sizing:border-box;font-family:Arial,sans-serif}
-  body{margin:0;background:var(--bg);color:#fff;padding:12px;padding-bottom:40px}
-  .container{max-width:520px;margin:auto}
-  .logo{background:var(--yellow);color:#000;border-radius:18px;padding:18px;text-align:center}
-  .logo h1{margin:0;font-size:30px;letter-spacing:3px}
-  .logo p{margin:4px 0 0;opacity:.8}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}
-  .card.active{border:2px solid var(--yellow)}
-  .card.danger{border:2px solid var(--red)}
-  h2{margin:0 0 10px;font-size:17px}
-  input,textarea,select{width:100%;padding:13px;border-radius:12px;border:1px solid #3a3a3a;background:#0f0f0f;color:#fff;margin:6px 0;font-size:15px}
-  button{width:100%;padding:13px;border:none;border-radius:12px;background:var(--yellow);color:#000;font-weight:bold;font-size:15px;cursor:pointer;margin:5px 0}
-  button.secondary{background:#2a2a2a;color:#fff}
-  button.red{background:var(--red);color:#fff}
-  button.green{background:var(--green);color:#000}
-  button.blue{background:#3b82f6;color:#fff}
-  .row{display:flex;gap:8px}.row button{flex:1}
-  .stats{display:flex;gap:8px;margin:10px 0}
-  .stat{flex:1;background:#0f0f0f;border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}
-  .stat b{display:block;font-size:17px;color:var(--yellow)}
-  .stat small{color:#aaa}
-  .item{background:#0f0f0f;border:1px solid var(--line);padding:11px;border-radius:12px;margin:7px 0;font-size:14px;line-height:1.6}
-  .badge{display:inline-block;padding:5px 12px;border-radius:20px;font-size:13px;font-weight:bold}
-  .badge.safe{background:var(--green);color:#000}
-  .badge.stolen{background:var(--red);color:#fff}
-  #map{height:280px;border-radius:14px;border:1px solid var(--line);margin:10px 0}
-  #login{position:fixed;inset:0;background:var(--bg);z-index:999;padding:16px;overflow:auto}
-  .tabs{display:flex;gap:8px;margin-bottom:12px}
-  .tab{flex:1;padding:11px;border-radius:11px;background:#2a2a2a;text-align:center;cursor:pointer;font-weight:bold}
-  .tab.on{background:var(--yellow);color:#000}
-  .photo{width:100%;border-radius:12px}
-  .muted{color:#aaa;font-size:13px;line-height:1.7}
-  .center{text-align:center}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo',sans-serif}
+:root{--main:#0e7c86;--dark:#083b4c;--light:#eef9fa;--gold:#f4b942}
+html{scroll-behavior:smooth}
+body{background:#fff;color:#17323f;line-height:1.7}
+a{text-decoration:none;color:inherit}
+.container{width:min(1150px,92%);margin:auto}
+header{position:sticky;top:0;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);z-index:99;box-shadow:0 2px 20px #0001}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:14px 0}
+.logo{font-size:25px;font-weight:900;color:var(--dark)}
+.logo span{color:var(--main)}
+.links{display:flex;gap:24px;font-weight:700}
+.btn{display:inline-block;background:var(--main);color:#fff;padding:13px 26px;border-radius:50px;font-weight:800;border:0;cursor:pointer;transition:.3s}
+.btn:hover{background:var(--dark);transform:translateY(-2px)}
+.btn.whatsapp{background:#25d366}
+.hero{background:linear-gradient(135deg,var(--light),#fff);padding:70px 0}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:45px;align-items:center}
+.badge{display:inline-block;background:#d9f3f5;color:var(--main);padding:6px 16px;border-radius:50px;font-weight:800}
+h1{font-size:clamp(38px,6vw,64px);line-height:1.15;color:var(--dark);margin:18px 0}
+h1 span{color:var(--main)}
+.hero p{font-size:19px;color:#5b7280;margin-bottom:28px}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+.hero img{width:100%;height:520px;object-fit:cover;border-radius:32px;box-shadow:0 25px 60px #0e7c8633}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:-35px;position:relative}
+.stat{background:#fff;padding:24px;border-radius:20px;text-align:center;box-shadow:0 12px 35px #0001}
+.stat b{font-size:30px;color:var(--main);display:block}
+section{padding:85px 0}
+.title{text-align:center;max-width:680px;margin:0 auto 45px}
+.title small{color:var(--main);font-weight:900}
+.title h2{font-size:40px;color:var(--dark)}
+.title p{color:#5b7280}
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:#fff;border:1px solid #e5f0f2;border-radius:24px;padding:30px;transition:.3s}
+.card:hover{transform:translateY(-7px);box-shadow:0 20px 45px #0e7c8622}
+.icon{font-size:42px;margin-bottom:14px}
+.card h3{color:var(--dark);margin-bottom:8px}
+.card p{color:#5b7280}
+.price{color:var(--main);font-weight:900;margin-top:14px}
+.why{background:var(--dark);color:#fff}
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center}
+.why img{width:100%;height:460px;object-fit:cover;border-radius:28px}
+.why h2{font-size:40px;margin-bottom:18px}
+.check{margin:14px 0;font-size:18px}
+.check:before{content:"✓";background:var(--gold);color:var(--dark);font-weight:900;border-radius:50%;padding:2px 9px;margin-left:10px}
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.review{background:var(--light);padding:28px;border-radius:24px}
+.stars{color:var(--gold);font-size:22px}
+.review b{display:block;margin-top:16px;color:var(--dark)}
+.booking{background:linear-gradient(135deg,var(--main),var(--dark));color:#fff;border-radius:34px;padding:45px;display:grid;grid-template-columns:1fr 1fr;gap:35px}
+.booking h2{font-size:38px}
+form{display:grid;gap:13px}
+input,select,textarea{width:100%;padding:15px;border:0;border-radius:14px;font-size:16px}
+footer{background:#062b38;color:#cfe8ec;padding:45px 0;text-align:center}
+.float-wa{position:fixed;bottom:22px;left:22px;background:#25d366;color:#fff;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;font-size:30px;box-shadow:0 12px 30px #0003;z-index:99}
+@media(max-width:850px){
+.links{display:none}
+.hero-grid,.why-grid,.booking{grid-template-columns:1fr}
+.services,.reviews{grid-template-columns:1fr}
+.stats{grid-template-columns:repeat(2,1fr)}
+.hero img{height:360px}
+.booking{padding:28px}
+}
 </style>
 </head>
 <body>
-<div class="container">
 
-<!-- ================= LOGIN ================= -->
-<div id="login">
-  <div class="logo"><h1>GHITHAB FIND</h1><p>لقا تيليفونك - إلا تسرق ولا ضاع</p></div>
-  <div class="card" style="margin-top:14px">
-    <div class="tabs"><div class="tab on" id="tabL" onclick="switchTab('login')">دخول</div><div class="tab" id="tabR" onclick="switchTab('register')">حساب جديد</div></div>
-    <div id="formLogin">
-      <input id="lEmail" type="email" placeholder="Gmail ديالك">
-      <input id="lPin" type="password" placeholder="PIN - 4 أرقام" maxlength="4" inputmode="numeric">
-      <button onclick="doLogin()">دخول 🚀</button>
-      <p class="muted center">تجريبي: كتب أي Gmail و أي PIN و دخول</p>
+<header>
+  <div class="container nav">
+    <a class="logo" href="#">عيادة <span>الابتسامة</span> 🦷</a>
+    <nav class="links">
+      <a href="#services">الخدمات</a>
+      <a href="#why">علاش حنا؟</a>
+      <a href="#reviews">آراء المرضى</a>
+      <a href="#booking">الحجز</a>
+    </nav>
+    <a class="btn" href="#booking">احجز موعدك</a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="badge">⭐ 4.9 من أكثر من 320 رأي في Google</span>
+      <h1>ابتسامة صحية وجميلة <span>بدون ألم</span></h1>
+      <p>زراعة الأسنان، التقويم، التبييض والعلاج التجميلي بتقنيات عصرية وفريق كيسمع ليك وكيشرح ليك كل خطوة.</p>
+      <div class="hero-actions">
+        <a class="btn whatsapp" href="https://wa.me/212600000000?text=سلام، بغيت نحجز موعد" target="_blank">💬 احجز عبر واتساب</a>
+        <a class="btn" href="#services">شوف الخدمات</a>
+      </div>
     </div>
-    <div id="formRegister" style="display:none">
-      <input id="rName" placeholder="الاسم الكامل">
-      <input id="rEmail" type="email" placeholder="Gmail">
-      <input id="rPhone" placeholder="رقم التيليفون - 06XX">
-      <input id="rPin" placeholder="PIN سري - 4 أرقام" maxlength="4" inputmode="numeric">
-      <input id="rT1" placeholder="رقم ثقة 1 - مثلا الأم">
-      <input id="rT2" placeholder="رقم ثقة 2 - مثلا الأخ">
-      <label class="muted"><input type="checkbox" id="agree" style="width:auto"> أنا موافق نتتبع تيليفوني أنا فقط، إلا تسرق ولا ضاع</label>
-      <button onclick="doRegister()">إنشاء حساب</button>
+    <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?q=80&w=1200&auto=format&fit=crop" alt="طبيب أسنان">
+  </div>
+</section>
+
+<div class="container stats">
+  <div class="stat"><b>+12</b> سنة خبرة</div>
+  <div class="stat"><b>+8500</b> مريض سعيد</div>
+  <div class="stat"><b>4.9⭐</b> تقييم Google</div>
+  <div class="stat"><b>6/7</b> أيام في الأسبوع</div>
+</div>
+
+<section id="services">
+  <div class="container">
+    <div class="title">
+      <small>خدماتنا</small>
+      <h2>كلشي تحتاجو ابتسامتك</h2>
+      <p>تشخيص واضح، أثمنة معروفة قبل العلاج، وخطة مناسبة لحالتك.</p>
+    </div>
+    <div class="services">
+      <article class="card"><div class="icon">🦷</div><h3>زراعة الأسنان</h3><p>تعويض الأسنان المفقودة بشكل ثابت وطبيعي.</p><div class="price">ابتداء من 4,500 درهم</div></article>
+      <article class="card"><div class="icon">✨</div><h3>تبييض الأسنان</h3><p>ابتسامة أفتح في جلسة وحدة وبطريقة آمنة.</p><div class="price">ابتداء من 900 درهم</div></article>
+      <article class="card"><div class="icon">😁</div><h3>تقويم الأسنان</h3><p>تقويم معدني وشفاف للأطفال والكبار.</p><div class="price">استشارة وتشخيص</div></article>
+      <article class="card"><div class="icon">💎</div><h3>ابتسامة هوليود</h3><p>قشرة تجميلية مصممة على مقاس وجهك.</p><div class="price">حسب الحالة</div></article>
+      <article class="card"><div class="icon">🛡️</div><h3>علاج الجذور</h3><p>علاج دقيق بالمجهر وبأقل ألم ممكن.</p><div class="price">ابتداء من 700 درهم</div></article>
+      <article class="card"><div class="icon">👶</div><h3>أسنان الأطفال</h3><p>علاج لطيف كيخلي الطفل ما يخافش من الطبيب.</p><div class="price">ابتداء من 200 درهم</div></article>
     </div>
   </div>
-  <p class="muted center">⚠️ هاد التطبيق غي لتيليفونك نتا. ما تستعملوش لتتبع شي واحد آخر.</p>
-</div>
+</section>
 
-<!-- ================= HEADER ================= -->
-<div class="logo"><h1>GHITHAB FIND</h1><p id="userLine">لقا تيليفونك</p></div>
-
-<!-- ================= STATUS ================= -->
-<div class="card active">
-  <div style="display:flex;justify-content:space-between;align-items:center">
-    <h2>📱 حالة التيليفون</h2>
-    <span id="phoneBadge"><span class="badge safe">✅ آمن</span></span>
+<section class="why" id="why">
+  <div class="container why-grid">
+    <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?q=80&w=1200&auto=format&fit=crop" alt="الطبيب">
+    <div>
+      <h2>علاش المرضى كيختارونا؟</h2>
+      <p class="check">علاج بدون ألم بتقنيات حديثة</p>
+      <p class="check">الثمن كيتقال ليك قبل ما نبداو</p>
+      <p class="check">تعقيم صارم وأدوات عصرية</p>
+      <p class="check">إمكانية الأداء على دفعات</p>
+      <p class="check">متابعة عبر واتساب بعد العلاج</p>
+      <br>
+      <a class="btn whatsapp" href="https://wa.me/212600000000" target="_blank">تكلم معانا دابا</a>
+    </div>
   </div>
-  <p class="muted" id="phoneInfo">Samsung - آدم - آخر تحديث: دابا</p>
-  <div class="stats">
-    <div class="stat"><b id="statCity">الدار البيضاء</b><small>آخر مدينة</small></div>
-    <div class="stat"><b id="statSim">SIM الأصلية</b><small>آخر SIM</small></div>
-    <div class="stat"><b id="statTry">0</b><small>محاولة غالطة</small></div>
+</section>
+
+<section id="reviews">
+  <div class="container">
+    <div class="title">
+      <small>آراء المرضى</small>
+      <h2>شنو قالو علينا؟</h2>
+    </div>
+    <div class="reviews">
+      <div class="review"><div class="stars">★★★★★</div><p>كنت خايفة من الألم، ولكن العلاج داز ساهل والطبيب شرح ليا كلشي.</p><b>سلمى — أكادير</b></div>
+      <div class="review"><div class="stars">★★★★★</div><p>درت الزراعة والنتيجة طبيعية بزاف. الاستقبال والمتابعة ممتازين.</p><b>يوسف — إنزكان</b></div>
+      <div class="review"><div class="stars">★★★★★</div><p>الثمن كان واضح من الأول، وما كانت حتى مفاجأة. كنصح بيهم.</p><b>مريم — أيت ملول</b></div>
+    </div>
   </div>
-  <button class="red" onclick="reportStolen()">🚨 تيليفوني تسرق - فعل الحماية</button>
-  <button class="green" onclick="markSafe()">✅ لقيتو - رجع آمن</button>
-</div>
+</section>
 
-<!-- ================= MAP ================= -->
-<div class="card">
-  <h2>📍 فين كاين التيليفون دابا؟</h2>
-  <div id="map"></div>
-  <p class="muted" id="locText">📍 الدار البيضاء - المعاريف<br>33.5731 , -7.5898 - آخر تحديث: دابا</p>
-  <div class="row">
-    <button class="blue" onclick="openInGoogleMaps()">🗺️ افتح في Google Maps</button>
-    <button class="secondary" onclick="refreshLocation()">🔄 حدث الموقع</button>
+<section id="booking">
+  <div class="container booking">
+    <div>
+      <h2>بغيتي تحجز موعد؟</h2>
+      <p>عمر المعلومات وغادي تتحول مباشرة لواتساب العيادة.</p>
+      <br>
+      <p>📍 شارع الحسن الثاني، أكادير</p>
+      <p>🕘 الاثنين إلى السبت: 9:00 – 19:00</p>
+      <p>📞 06 00 00 00 00</p>
+    </div>
+    <form onsubmit="sendWhatsApp(event)">
+      <input id="name" placeholder="الاسم الكامل" required>
+      <input id="phone" placeholder="رقم الهاتف" required>
+      <select id="service">
+        <option>فحص عام</option>
+        <option>زراعة الأسنان</option>
+        <option>تبييض الأسنان</option>
+        <option>تقويم الأسنان</option>
+        <option>ألم في الأسنان</option>
+      </select>
+      <textarea id="msg" rows="3" placeholder="شنو المشكل عندك؟"></textarea>
+      <button class="btn whatsapp" type="submit">إرسال عبر واتساب 💬</button>
+    </form>
   </div>
-  <button onclick="getRealLocation()">📡 جيب الموقع الحقيقي ديالي - GPS</button>
-</div>
+</section>
+</main>
 
-<!-- ================= THIEF PHOTOS ================= -->
-<div class="card">
-  <h2>📸 شكون هز التيليفون؟</h2>
-  <div id="photosList"><div class="item">ماكاين حتى تصويرة دابا.<br>إلا حاول شي واحد يحل التيليفون بـ Code غالط، الكاميرا غادي تصورو.</div></div>
-  <div class="row">
-    <button onclick="addPhoto()">📸 صور دابا</button>
-    <button class="secondary" onclick="simulateWrongCode()">🔐 جرب Code غالط</button>
-  </div>
-</div>
+<footer>
+  <h3>عيادة الابتسامة 🦷</h3>
+  <p>ابتسامتك تستاهل الأفضل</p>
+  <p>© 2026 جميع الحقوق محفوظة</p>
+</footer>
 
-<!-- ================= REMOTE CONTROL ================= -->
-<div class="card danger">
-  <h2>🎛️ التحكم عن بعد</h2>
-  <div class="row">
-    <button class="red" onclick="remoteAction('lock')">🔒 لوكي التيليفون</button>
-    <button onclick="remoteAction('ring')">🔊 شعل الصوت</button>
-  </div>
-  <textarea id="lockMessage" rows="2">هاد التيليفون مسروق - عيط لـ مولاه - إلا رجعتيه غادي تاخد مكافأة</textarea>
-  <div class="row">
-    <button class="blue" onclick="remoteAction('message')">📱 صيفط هاد الميساج</button>
-    <button class="secondary" onclick="remoteAction('photo')">📸 صور السارق</button>
-  </div>
-  <button class="red" onclick="remoteAction('wipe')">🗑️ مسح كلشي - آخر حل</button>
-  <p class="muted">قبل المسح، كيدير نسخة احتياطية. المسح كيمسح الصور و الواتساب و الحسابات.</p>
-</div>
-
-<!-- ================= SIM ================= -->
-<div class="card">
-  <h2>📱 واش تبدلات SIM؟</h2>
-  <input id="newSimInput" placeholder="الرقم الجديد - 06XX - إلا تبدلات SIM">
-  <button onclick="simChanged()">⚠️ SIM تبدلات - صيفط تنبيه للثقة</button>
-  <div id="simLog"></div>
-</div>
-
-<!-- ================= TRUSTED ================= -->
-<div class="card">
-  <h2>👥 أرقام الثقة</h2>
-  <input id="trusted1" placeholder="رقم ثقة 1 - الأم">
-  <input id="trusted2" placeholder="رقم ثقة 2 - الأخ">
-  <button class="secondary" onclick="saveTrusted()">حفظ أرقام الثقة 💾</button>
-</div>
-
-<!-- ================= REPORT ================= -->
-<div class="card">
-  <h2>👮 تقرير للبوليس</h2>
-  <div class="item" id="reportBox" style="white-space:pre-line"></div>
-  <button class="green" onclick="sendWhatsApp()">📤 صيفط التقرير في واتساب</button>
-  <button class="secondary" onclick="copyReport()">📋 كوبي التقرير</button>
-</div>
-
-<!-- ================= LOG ================= -->
-<div class="card">
-  <h2>📋 شنو وقع؟ - السجل</h2>
-  <div id="logList"></div>
-  <button class="secondary" onclick="doLogout()">خروج 🚪</button>
-</div>
-
-<p class="muted center">GHITHAB FIND v1.0 - مصنوع في المغرب 🇲🇦<br>غي لتيليفونك نتا - بموافقتك</p>
-
-</div>
+<a class="float-wa" href="https://wa.me/212600000000" target="_blank">💬</a>
 
 <script>
-// ---------- البيانات - كتحفظ في التيليفون ----------
-let state = JSON.parse(localStorage.getItem('ghithab_find_v1') || '{"user":null,"status":"safe","lat":33.5731,"lng":-7.5898,"city":"الدار البيضاء","sim":"SIM الأصلية","tries":0,"photos":[],"logs":[],"trusted1":"","trusted2":""}');
-function save(){ localStorage.setItem('ghithab_find_v1', JSON.stringify(state)); }
-
-// ---------- الخريطة ----------
-let map, marker;
-function initMap(){
-  map = L.map('map').setView([state.lat, state.lng], 14);
-  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19}).addTo(map);
-  marker = L.marker([state.lat, state.lng]).addTo(map).bindPopup('📱 التيليفون هنا').openPopup();
+function sendWhatsApp(e){
+  e.preventDefault();
+  const text =
+`سلام، بغيت نحجز موعد
+الاسم: ${document.getElementById('name').value}
+الهاتف: ${document.getElementById('phone').value}
+الخدمة: ${document.getElementById('service').value}
+المشكل: ${document.getElementById('msg').value}`;
+  window.open('https://wa.me/212600000000?text=' + encodeURIComponent(text), '_blank');
 }
-function updateMap(){
-  if(!map) return;
-  map.setView([state.lat, state.lng], 14);
-  marker.setLatLng([state.lat, state.lng]).bindPopup('📱 التيليفون هنا - '+state.city).openPopup();
-  document.getElementById('locText').innerHTML = `📍 ${state.city}<br>${state.lat.toFixed(5)} , ${state.lng.toFixed(5)} - آخر تحديث: ${new Date().toLocaleString('ar-MA')}`;
-}
-
-// ---------- Tabs ----------
-function switchTab(t){
-  document.getElementById('tabL').classList.toggle('on', t==='login');
-  document.getElementById('tabR').classList.toggle('on', t==='register');
-  document.getElementById('formLogin').style.display = t==='login'?'block':'none';
-  document.getElementById('formRegister').style.display = t==='register'?'block':'none';
-}
-
-// ---------- دخول / تسجيل ----------
-function doRegister(){
-  let name = document.getElementById('rName').value.trim();
-  let email = document.getElementById('rEmail').value.trim();
-  let pin = document.getElementById('rPin').value.trim();
-  if(!name || !email || !pin) return alert('عمر الاسم + Gmail + PIN');
-  if(!document.getElementById('agree').checked) return alert('خاصك توافق على الشروط');
-  state.user = { name, email, phone: document.getElementById('rPhone').value, pin };
-  state.trusted1 = document.getElementById('rT1').value;
-  state.trusted2 = document.getElementById('rT2').value;
-  addLog('✅ تسجلتي - الحماية تفعيلات');
-  save(); showApp();
-}
-function doLogin(){
-  let email = document.getElementById('lEmail').value.trim();
-  let pin = document.getElementById('lPin').value.trim();
-  if(!email || !pin) return alert('عمر Gmail + PIN');
-  if(!state.user) state.user = { name:'آدم', email, pin };
-  if(state.user && state.user.pin && state.user.pin !== pin) return alert('PIN غالط');
-  addLog('✅ دخلتي');
-  save(); showApp();
-}
-function doLogout(){ localStorage.removeItem('ghithab_find_v1'); location.reload(); }
-function showApp(){
-  if(!state.user) return;
-  document.getElementById('login').style.display='none';
-  document.getElementById('userLine').innerText = state.user.name + ' - ' + state.user.email;
-  document.getElementById('trusted1').value = state.trusted1 || '';
-  document.getElementById('trusted2').value = state.trusted2 || '';
-  render();
-}
-
-// ---------- التيليفون تسرق / لقيتو ----------
-function reportStolen(){
-  state.status = 'stolen';
-  addLog('🚨 تبلغ أن التيليفون تسرق - تفعيل: تتبع GPS + تصوير + تنبيه للثقة');
-  save(); render();
-  alert('✅ فعلنا كلشي:\n📍 تتبع GPS\n📸 تصوير السارق\n📱 تنبيه للأرقام الثقة');
-}
-function markSafe(){
-  state.status = 'safe';
-  addLog('✅ التيليفون رجع آمن');
-  save(); render();
-}
-
-// ---------- الموقع ----------
-function refreshLocation(){
-  // Demo: حركة صغيرة - في التطبيق الحقيقي غادي يجي من GPS
-  state.lat += (Math.random()-0.5)*0.01;
-  state.lng += (Math.random()-0.5)*0.01;
-  addLog(`📍 موقع جديد: ${state.lat.toFixed(5)}, ${state.lng.toFixed(5)}`);
-  save(); render();
-}
-function getRealLocation(){
-  if(!navigator.geolocation) return alert('GPS ما خدامش في هاد المتصفح');
-  navigator.geolocation.getCurrentPosition(pos=>{
-    state.lat = pos.coords.latitude; state.lng = pos.coords.longitude; state.city = 'موقعك الحقيقي - GPS';
-    addLog(`📡 موقع GPS حقيقي: ${state.lat.toFixed(5)}, ${state.lng.toFixed(5)}`);
-    save(); render();
-  }, ()=> alert('خاصك توافق على GPS'));
-}
-function openInGoogleMaps(){ window.open(`https://maps.google.com/?q=${state.lat},${state.lng}`,'_blank'); }
-
-// ---------- تصاور السارق ----------
-function addPhoto(){
-  let url = prompt('حط لينك التصويرة - ولا خليها فارغة للتجربة');
-  state.photos.push({ url: url || 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=500', time: new Date().toLocaleString('ar-MA') });
-  addLog('📸 تصور السارق');
-  save(); render();
-}
-function simulateWrongCode(){
-  state.tries++;
-  addLog(`🔐 محاولة Code غالطة - عدد المحاولات: ${state.tries}`);
-  if(state.tries >= 3){
-    addLog('📸 3 محاولات غالطة - الكاميرا صورات السارق');
-    state.photos.push({ url:'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=500', time: new Date().toLocaleString('ar-MA') });
-  }
-  save(); render();
-}
-
-// ---------- تحكم عن بعد ----------
-function remoteAction(cmd){
-  let msg = document.getElementById('lockMessage').value;
-  let texts = {
-    lock:'🔒 تلوكا التيليفون - الميساج اللي غادي يبان: '+msg,
-    ring:'🔊 تشعل الصوت بقوة - حتى إلا كان Silent',
-    message:'📱 تصيفط الميساج للتيليفون: '+msg,
-    photo:'📸 تصور السارق دابا',
-    wipe:'🗑️ تمسح كلشي - Backup تسجلات قبل المسح'
-  };
-  addLog(texts[cmd]);
-  save(); render();
-  alert(texts[cmd]);
-}
-
-// ---------- SIM ----------
-function simChanged(){
-  let n = document.getElementById('newSimInput').value.trim();
-  if(!n) return alert('كتب الرقم الجديد');
-  state.sim = n;
-  addLog(`⚠️ SIM تبدلات - رقم جديد: ${n} - تنبيه تصيفط لـ ${state.trusted1 || 'الثقة'} و ${state.trusted2 || 'الثقة'}`);
-  document.getElementById('simLog').innerHTML = `<div class="item">⚠️ SIM تبدلات<br>رقم جديد: ${n}<br>SMS تصيفط للأرقام الثقة</div>`;
-  save(); render();
-}
-function saveTrusted(){
-  state.trusted1 = document.getElementById('trusted1').value;
-  state.trusted2 = document.getElementById('trusted2').value;
-  save(); alert('✅ تحفظو أرقام الثقة');
-}
-
-// ---------- تقرير ----------
-function buildReport(){
-  return `📊 تقرير GHITHAB FIND - ${new Date().toLocaleDateString('ar-MA')}
-الاسم: ${state.user ? state.user.name : 'آدم'}
-التيليفون: ${state.user ? state.user.phone : ''}
-الحالة: ${state.status === 'stolen' ? '🔴 مسروق' : '✅ آمن'}
-آخر موقع: ${state.city} - ${state.lat.toFixed(5)}, ${state.lng.toFixed(5)}
-https://maps.google.com/?q=${state.lat},${state.lng}
-آخر SIM: ${state.sim}
-محاولات غالطة: ${state.tries}
-تصاور السارق: ${state.photos.length}`;
-}
-function sendWhatsApp(){ window.open('https://wa.me/?text='+encodeURIComponent(buildReport()),'_blank'); }
-function copyReport(){ navigator.clipboard.writeText(buildReport()).then(()=>alert('✅ تكوبا التقرير')); }
-
-// ---------- سجل ----------
-function addLog(text){ state.logs.unshift(text + ' - ' + new Date().toLocaleString('ar-MA')); if(state.logs.length>30) state.logs.pop(); }
-
-// ---------- عرض ----------
-function render(){
-  document.getElementById('phoneBadge').innerHTML = state.status==='stolen' ? '<span class="badge stolen">🔴 مسروق</span>' : '<span class="badge safe">✅ آمن</span>';
-  document.getElementById('statCity').innerText = state.city;
-  document.getElementById('statSim').innerText = state.sim;
-  document.getElementById('statTry').innerText = state.tries;
-  document.getElementById('reportBox').innerText = state.user ? buildReport() : 'سجل دخول باش يبان التقرير';
-  document.getElementById('photosList').innerHTML = state.photos.map(p=>`<div class="item"><img class="photo" src="${p.url}"><small>${p.time} - تصويرة السارق</small></div>`).join('') || '<div class="item">ماكاين حتى تصويرة دابا.</div>';
-  document.getElementById('logList').innerHTML = state.logs.map(l=>`<div class="item">${l}</div>`).join('') || '<div class="item">ماكاين والو دابا</div>';
-  updateMap();
-}
-
-initMap();
-if(state.user) showApp(); else render();
 </script>
 </body>
 </html>
